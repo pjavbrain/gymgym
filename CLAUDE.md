@@ -1,6 +1,6 @@
 # Pedro Acosta Training (repo `gymgym`)
 
-PWA para registrar entrenamientos en el gimnasio desde un iPhone 12 Pro Max: elegir día, anotar peso y repeticiones por serie, descanso automático, exportar historial. Uso real: un usuario, solo, a las 5 AM, con una mano y las manos sudadas.
+PWA para registrar entrenamientos desde un iPhone 12 Pro Max, con 3 modos: gimnasio (elegir día, anotar peso y repeticiones por serie, descanso automático, exportar historial), casa con equipo y casa sin equipo (circuito guiado, sin historial). Uso real: un usuario, solo, a las 5 AM, con una mano y las manos sudadas.
 
 - Nombre visible: "Pedro Acosta Training" (barra y pestaña) y "PA Training" bajo el ícono. Los identificadores internos siguen como `gymgym`: repo, base IndexedDB, `CACHE` e `id` del manifest. **No renombrarlos**: se pierden los datos o la instalación del iPhone.
 - Producción: https://pjavbrain.github.io/gymgym/ (GitHub Pages desde `main`, raíz `/`)
@@ -22,7 +22,9 @@ PWA para registrar entrenamientos en el gimnasio desde un iPhone 12 Pro Max: ele
 index.html            shell; carga css/styles.css y js/app.js
 sw.js                 precache (lista ASSETS) + versión de caché
 manifest.json         PWA
-rutina.json           rutina publicada (fuente de contenido, solo lectura)
+rutina.json           rutina del gimnasio publicada (fuente de contenido, solo lectura)
+casa-equipo.json      rutina de casa con equipo: una sesion en bloques (activacion, circuito, cierre)
+casa-sin-equipo.json  rutina de casa sin equipo, misma forma
 css/styles.css        tokens de diseño y todos los estilos
 js/app.js             arranque, router por hash, Wake Lock, exportar, registro del SW
 js/db.js              IndexedDB: sesiones, series, estadoEjercicios, export/import
@@ -31,8 +33,12 @@ js/ui.js              el(), limpiar(), toast(), plural(), fmtNum(), aNumero()
 js/timer.js           cuenta atrás contra Date.now()
 js/sonido.js          beeps con WebAudio + vibrate
 js/exportar.js        descarga del historial
+js/ayuda.js           boton Ayuda: glosario en un <dialog>, no una ruta (no corta el descanso)
+js/glosario.js        contenido del glosario (solo tecnica, repo publico)
 js/vistas/            una vista por pantalla; cada una exporta montar(cont, params) y opcionalmente desmontar()
-  dias.js             #/
+  modos.js            #/          elegir modo
+  dias.js             #/gym
+  casa.js             #/casa/:modo sesion de casa paso a paso, sin IndexedDB
   ejercicios.js       #/dia/:id
   ejercicio.js        #/dia/:id/ej/:ejId
 tools/                servir.ps1, generar-iconos.ps1 (en uso), generar-iconos.mjs (alternativa)
@@ -56,6 +62,7 @@ powershell -ExecutionPolicy Bypass -File tools/generar-iconos.ps1
 ## Reglas de privacidad (no negociables)
 
 - `rutina.json` publicado **no lleva** `consideraciones` ni `progresion`: son datos médicos. La versión completa es `rutina-completa.json`, solo local y en `.gitignore`. **Nunca volver a subir esos campos sin preguntar.**
+- Lo mismo para las rutinas de casa: sus consideraciones y progresión viven en `privado.json`, solo local y en `.gitignore`.
 - Nunca commitear `gymgym-historial-*.json` (exportaciones con datos personales).
 - El repo es público: revisar que ningún cambio agregue datos de salud, nombres de terceros o datos personales.
 
@@ -76,6 +83,7 @@ powershell -ExecutionPolicy Bypass -File tools/generar-iconos.ps1
   - Sin imágenes: se decidió quitarlas (campos `imagenInicial`/`imagenFinal` eliminados). No volver a agregarlas sin preguntar.
   - `videoUrl` solo como enlace secundario discreto.
 - Cambios de contenido en `rutina.json` → replicarlos en `rutina-completa.json` (local).
+- Rutinas de casa: sin historial por decisión del usuario. No guardarlas en IndexedDB ni en la exportación; solo el paso actual del día en `localStorage` (`gymgym-casa-<modo>`). Los bloques se recorren con `pasosCasa()` de `rutina.js`.
 
 ### Datos (IndexedDB)
 - No cambiar `keyPath` ni índices sin subir `DB_VERSION` y escribir la migración en `onupgradeneeded`.

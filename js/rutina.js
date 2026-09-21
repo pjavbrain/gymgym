@@ -90,3 +90,39 @@ export function pasosEjecucion(ej) {
   if (!Array.isArray(ej.ejecucion)) return [];
   return ej.ejecucion.filter((p) => typeof p === 'string' && p.trim());
 }
+
+// ----- rutinas de casa: una sola sesion en bloques, sin historial -----
+
+export const MODOS_CASA = {
+  'casa-equipo': 'casa-equipo.json',
+  'casa-sin-equipo': 'casa-sin-equipo.json',
+};
+
+const _casa = new Map();
+
+export async function cargarCasa(modo) {
+  if (_casa.has(modo)) return _casa.get(modo);
+  const archivo = MODOS_CASA[modo];
+  if (!archivo) return null;
+  const res = await fetch(archivo, { cache: 'no-store' });
+  if (!res.ok) throw new Error('No se pudo cargar ' + archivo);
+  const datos = await res.json();
+  _casa.set(modo, datos);
+  return datos;
+}
+
+// Aplana la sesion en pasos: cada ejercicio es un paso; el circuito se repite
+// por rondas con un paso de descanso entre ronda y ronda (no despues de la ultima).
+export function pasosCasa(rutina) {
+  const pasos = [];
+  for (const b of rutina.sesion.bloques) {
+    const rondas = b.tipo === 'circuito' ? (b.rondas || 1) : 1;
+    for (let r = 1; r <= rondas; r++) {
+      for (const ej of b.ejercicios) pasos.push({ tipo: 'ejercicio', bloque: b, ronda: r, rondas, ej });
+      if (r < rondas && b.descansoEntreRondas > 0) {
+        pasos.push({ tipo: 'descanso', bloque: b, ronda: r, rondas, segundos: b.descansoEntreRondas });
+      }
+    }
+  }
+  return pasos;
+}

@@ -1,0 +1,173 @@
+{
+  "modo": "casa-sin-equipo",
+  "nombre": "Casa sin equipo",
+  "equipo": [],
+  "sesion": {
+    "nombre": "Cuerpo completo en casa",
+    "grupos": [
+      "pecho",
+      "trapecio",
+      "bíceps",
+      "tríceps",
+      "glúteo",
+      "cuádriceps",
+      "tibial anterior"
+    ],
+    "bloques": [
+      {
+        "tipo": "activacion",
+        "nombre": "Activación",
+        "ejercicios": [
+          {
+            "id": "se-tibialis-raises",
+            "nombre": "Tibialis raises contra la pared",
+            "grupoMuscular": "tibial anterior",
+            "repeticiones": "20",
+            "pesoObjetivo": "",
+            "cue": "Talones adelantados, espalda en la pared.",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Apoya la espalda en la pared.",
+              "Adelanta los talones un paso.",
+              "Sube las puntas de los pies lo más alto que puedas.",
+              "Bájalas con control.",
+              "Evita: despegar la espalda de la pared."
+            ]
+          },
+          {
+            "id": "se-split-squat-atg",
+            "nombre": "Split squat ATG asistido",
+            "grupoMuscular": "cuádriceps",
+            "repeticiones": "6-8 por pierna",
+            "pesoObjetivo": "",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "Usa una silla de apoyo. Baja solo hasta el rango que controles.",
+            "ejecucion": [
+              "Colócate en posición de zancada junto a la silla.",
+              "Apoya una mano en la silla.",
+              "Baja despacio llevando la rodilla delantera hacia adelante.",
+              "Sube empujando con la pierna de adelante.",
+              "Evita: rebotar abajo."
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "circuito",
+        "nombre": "Circuito",
+        "rondas": 2,
+        "descansoEntreRondas": 20,
+        "ejercicios": [
+          {
+            "id": "se-flexiones-tempo",
+            "nombre": "Flexiones con tempo 3-1-1",
+            "grupoMuscular": "pecho",
+            "repeticiones": "RIR 1-2",
+            "pesoObjetivo": "",
+            "cue": "Pausa abajo.",
+            "videoUrl": "",
+            "notas": "Más fácil: inclinadas. Más difícil: pies en la silla.",
+            "ejecucion": [
+              "Coloca las manos algo más anchas que los hombros.",
+              "Baja en 3 s.",
+              "Pausa 1 s abajo.",
+              "Sube en 1 s.",
+              "Evita: dejar caer la cadera."
+            ]
+          },
+          {
+            "id": "se-hip-thrust-unilateral",
+            "nombre": "Hip thrust unilateral en sofá",
+            "grupoMuscular": "glúteo",
+            "repeticiones": "12-15 por pierna",
+            "pesoObjetivo": "",
+            "cue": "Pausa de 2 s arriba.",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Apoya la espalda alta en el borde del sofá.",
+              "Apoya un pie y eleva el otro.",
+              "Sube la cadera hasta alinearla con el tronco.",
+              "Sostén 2 s arriba y baja con control.",
+              "Evita: empujar con la zona lumbar en lugar del glúteo."
+            ]
+          },
+          {
+            "id": "se-y-t-boca-abajo",
+            "nombre": "Y-T boca abajo",
+            "grupoMuscular": "trapecio",
+            "repeticiones": "10 Y + 10 T",
+            "pesoObjetivo": "",
+            "cue": "Pausa de 2 s arriba.",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Acuéstate boca abajo con la frente cerca del piso.",
+              "Eleva los brazos en forma de Y con los pulgares arriba.",
+              "Sostén 2 s y baja.",
+              "Repite con los brazos en forma de T.",
+              "Evita: levantar la cabeza para ayudarte."
+            ]
+          },
+          {
+            "id": "se-curl-isometrico-toalla",
+            "nombre": "Curl isométrico con toalla",
+            "grupoMuscular": "bíceps",
+            "repeticiones": "2 × 15 s a esfuerzo máximo",
+            "pesoObjetivo": "",
+            "cue": "Codo a 90°.",
+            "videoUrl": "",
+            "notas": "Pisa la toalla con ambos pies.",
+            "ejecucion": [
+              "Pisa el centro de la toalla.",
+              "Sujeta los extremos con los codos a 90°.",
+              "Tira hacia arriba con toda la fuerza sin mover la toalla.",
+              "Mantén 15 s.",
+              "Evita: aguantar la respiración."
+            ]
+          },
+          {
+            "id": "se-flexiones-diamante",
+            "nombre": "Flexiones diamante",
+            "grupoMuscular": "tríceps",
+            "repeticiones": "al fallo técnico",
+            "pesoObjetivo": "",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "Más fácil: manos en la silla.",
+            "ejecucion": [
+              "Junta las manos bajo el pecho formando un diamante.",
+              "Baja con los codos pegados al cuerpo.",
+              "Sube extendiendo los codos.",
+              "Evita: abrir los codos hacia los lados."
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "cierre",
+        "nombre": "Cierre",
+        "ejercicios": [
+          {
+            "id": "se-flexiones-cierre",
+            "nombre": "Flexiones al fallo (cierre)",
+            "grupoMuscular": "pecho",
+            "repeticiones": "al fallo técnico",
+            "pesoObjetivo": "",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Coloca las manos algo más anchas que los hombros.",
+              "Haz repeticiones continuas con técnica limpia.",
+              "Para cuando la técnica se rompa.",
+              "Evita: dejar caer la cadera."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

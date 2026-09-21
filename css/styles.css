@@ -428,3 +428,92 @@ button { cursor: pointer; touch-action: manipulation; }
   font-weight: 700;
   text-align: center;
 }
+
+/* ===== Rutinas de casa: resumen y paso a paso ===== */
+.btn-empezar { margin-bottom: 20px; }
+.datos-casa { margin: 0 0 8px; }
+
+.bloque-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 24px 0 8px;
+  font-family: var(--f-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.bloque-detalle { color: var(--polvo); font-family: var(--f-texto); font-size: 0.95rem; font-weight: 400; }
+
+.fila-casa { min-height: 72px; padding-left: 8px; cursor: default; }
+.fila-casa:active { background: none; }
+.fila-casa .fila-ej-nombre { grid-column: 1; }
+.fila-casa .fila-ej-grupo { grid-column: 1; }
+.fila-casa .fila-ej-objetivo { grid-column: 2; font-size: 1.35rem; }
+
+.tramos-casa { margin: 0 0 16px; }
+.serie-nombre--casa + .serie-cue,
+.serie-nombre--casa ~ .datos { margin-top: 12px; }
+.dato-sigue { font-weight: 400; }
+.acciones-casa { margin-top: 14px; }
+.descanso-casa { margin: 14px 0 0; }
+.fin-texto { margin: 12px 0 24px; color: var(--polvo); font-size: 1.15rem; }
+
+/* ===== Ayuda: glosario sobre la vista actual ===== */
+.header-acciones { display: flex; flex: none; gap: 8px; }
+.header-acciones .header-exportar { padding: 0 12px; }
+.marca { white-space: nowrap; text-align: left; font-size: 1.3rem; }
+.app-header { gap: 12px; }
+
+.ayuda {
+  width: 100%;
+  max-width: 560px;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--caucho);
+  color: var(--tiza);
+}
+.ayuda::backdrop { background: var(--caucho); }
+.ayuda[open] { display: flex; flex-direction: column; }
+
+.ayuda-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 16px) 6px calc(var(--safe-left) + 16px);
+  border-bottom: 1px solid var(--linea);
+}
+.ayuda-titulo { font-size: 1.5rem; }
+
+.ayuda-cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 28px) calc(var(--safe-left) + 16px);
+}
+.ayuda-cuerpo > .subtitulo { margin: 0 0 4px; }
+
+.glosario { margin: 0; border-top: 1px solid var(--linea); }
+.glosario-termino {
+  padding-top: 14px;
+  font-family: var(--f-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.glosario-texto {
+  margin: 4px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--linea);
+  max-width: 60ch;
+  color: var(--polvo);
+  line-height: 1.5;
+}
+.ayuda-cerrar { margin-top: 28px; }

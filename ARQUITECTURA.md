@@ -47,7 +47,11 @@ Ordenado de más a menos importante. Líneas contadas el 13/09/2026, incluidas l
 | 5 | `js/rutina.js` | Lee `rutina.json` y responde preguntas como "¿qué ejercicios tiene el martes?". | 86 |
 | 6 | `css/styles.css` | Cómo se ve todo: colores, letras, tamaños de botones y distribución. | 426 |
 | 7 | `js/vistas/ejercicios.js` | La lista de ejercicios del día, con su estado. | 109 |
-| 8 | `js/vistas/dias.js` | La primera pantalla, donde eliges el día. | 46 |
+| 8 | `js/vistas/dias.js` | La lista de días del gimnasio. | 52 |
+| 8b | `js/vistas/modos.js` | La primera pantalla: eliges gimnasio, casa con equipo o casa sin equipo. | 44 |
+| 8c | `js/vistas/casa.js` | La sesión de casa guiada paso a paso: activación, circuito por rondas con descanso entre rondas y cierre. Sin historial. | 266 |
+| 8d | `js/ayuda.js` | El botón Ayuda: abre el glosario en un panel encima de la pantalla actual (no es una ruta, así el descanso sigue corriendo). | 45 |
+| 8e | `js/glosario.js` | El contenido del glosario: términos de la rutina y nombres de ejercicios. Solo técnica, nada médico. | 80 |
 | 9 | `js/timer.js` | La cuenta regresiva del descanso, sin atrasarse aunque el teléfono vaya lento. | 62 |
 | 10 | `sw.js` | Guarda una copia de la app en el teléfono para que funcione sin internet. | 64 |
 | 11 | `js/exportar.js` | Descarga todo tu historial en un archivo de respaldo. | 27 |
@@ -57,13 +61,15 @@ Ordenado de más a menos importante. Líneas contadas el 13/09/2026, incluidas l
 | 15 | `tools/generar-iconos.ps1` | Dibuja los íconos de la app (el que se usa). | 48 |
 | 16 | `tools/generar-iconos.mjs` | Lo mismo con Node; alternativa sin usar. | 123 |
 
-Los 13 primeros son la app. Los tres de `tools/` son ayudas para trabajar en la PC; la app nunca los usa.
+Los 17 primeros son la app. Los tres de `tools/` son ayudas para trabajar en la PC; la app nunca los usa.
 
 ### Configuración y contenido
 
 | Archivo | Para qué sirve |
 |---|---|
 | `rutina.json` | **Tu rutina** (versión publicada, sin datos médicos). La app la lee para saber qué mostrar. |
+| `casa-equipo.json`, `casa-sin-equipo.json` | Las rutinas de casa (publicadas, sin datos médicos): una sola sesión en bloques (`activacion`, `circuito` con `rondas` y `descansoEntreRondas`, `cierre`). |
+| `privado.json` | Consideraciones y progresión de las rutinas de casa (datos médicos). **Solo en tu PC, nunca se sube.** |
 | `rutina-completa.json` | Tu rutina con `consideraciones` y `progresion` (datos médicos). **Solo en tu PC, nunca se sube.** |
 | `manifest.json` | La ficha para instalar la app: nombre, colores, íconos, pantalla completa, vertical. |
 | `.gitignore` | Lista de archivos que no se suben a GitHub. |
@@ -86,13 +92,16 @@ Los 13 primeros son la app. Los tres de `tools/` son ayudas para trabajar en la 
 index.html
    ├── css/styles.css                  (aspecto)
    └── js/app.js                       (arranque y navegación)
-         ├── js/rutina.js  ← rutina.json
+         ├── js/rutina.js  ← rutina.json, casa-equipo.json, casa-sin-equipo.json
          ├── js/db.js      ↔ memoria interna del teléfono (IndexedDB)
          ├── js/exportar.js → js/db.js
          ├── js/sonido.js
          ├── js/ui.js
          └── pantallas:
-               js/vistas/dias.js         #/
+               js/vistas/modos.js        #/
+               js/vistas/casa.js         #/casa/casa-equipo   (y casa-sin-equipo)
+                     └── js/timer.js
+               js/vistas/dias.js         #/gym
                js/vistas/ejercicios.js   #/dia/mar
                js/vistas/ejercicio.js    #/dia/mar/ej/mar-hip-thrust
                      └── js/timer.js
@@ -111,8 +120,8 @@ La parte después de `#` en la dirección decide la pantalla. `app.js` la lee y 
 3. **Se abre `index.html`.** Carga `css/styles.css`, dibuja la barra de arriba ("Pedro Acosta Training" y "Exportar") y ejecuta `js/app.js`.
 4. **Arranca `js/app.js`.** Trae las demás piezas (`rutina.js`, `db.js`, `ui.js`, `sonido.js`, `exportar.js` y las tres vistas) y deja listos el botón Exportar, la pantalla encendida y el desbloqueo del sonido con tu primer toque (el iPhone no deja sonar nada antes).
 5. **Se lee la rutina.** `app.js` le pide a `js/rutina.js` que cargue `rutina.json`.
-6. **Se elige pantalla.** Sin nada después de `#`, `app.js` muestra `js/vistas/dias.js`.
-7. **Se arma la lista de días.** `dias.js` marca "Hoy" según la fecha, pregunta a `js/db.js` si quedó un entrenamiento sin cerrar (y muestra "Tienes el martes sin cerrar") y dibuja una fila por día.
+6. **Se elige pantalla.** Sin nada después de `#`, `app.js` muestra `js/vistas/modos.js`: gimnasio, casa con equipo o casa sin equipo. Si hay un día del gimnasio sin cerrar, lo avisa arriba.
+7. **Tocas Gimnasio y se arma la lista de días** (`#/gym`). `dias.js` marca "Hoy" según la fecha, pregunta a `js/db.js` si quedó un entrenamiento sin cerrar (y muestra "Tienes el martes sin cerrar") y dibuja una fila por día.
 8. **Tocas un día.** `app.js` muestra `js/vistas/ejercicios.js`, que:
    - pide a `db.js` el entrenamiento de ese día: lo retoma si existía o crea uno nuevo; si hay otro día abierto, pregunta qué hacer;
    - avisa a `app.js`, que pide al iPhone no apagar la pantalla;
@@ -133,6 +142,14 @@ La parte después de `#` en la dirección decide la pantalla. `app.js` la lee y 
 8. **Fin del descanso.** `js/sonido.js` hace sonar tres pitidos, el recuadro se pone verde y a los 5 s vuelve el botón "Guardar serie 2".
 
 > ⚠️ **Vibración:** el código la pide, pero Safari en iPhone no deja vibrar a las páginas web. En iPhone solo hay sonido.
+
+### Recorrido C: entreno en casa
+
+1. **Eliges un modo de casa.** `js/vistas/casa.js` carga el JSON del modo vía `cargarCasa()` de `js/rutina.js` y muestra el resumen: equipo y ejercicios por bloque.
+2. **Tocas "Empezar".** `pasosCasa()` aplana la sesión en pasos: cada ejercicio de activación, el circuito repetido por rondas con un paso de descanso entre rondas (no después de la última) y el cierre.
+3. **"Hecho" pasa al siguiente paso.** No se guarda nada en IndexedDB: las rutinas de casa no tienen historial ni entran en Exportar. Solo se recuerda el paso actual del día en `localStorage` (`gymgym-casa-<modo>`), para poder seguir si cierras la app.
+4. **Descanso entre rondas.** Cuenta atrás con `js/timer.js`, pitidos al terminar y a los 5 s pasa sola a la ronda siguiente.
+5. **Fin.** "Sesión terminada", se borra el paso guardado y se suelta la pantalla encendida.
 
 ---
 
@@ -156,7 +173,7 @@ El código, `rutina.json` sin datos médicos y los íconos.
 
 ### Solo en tu PC
 
-`rutina-completa.json` (con datos médicos) y los historiales exportados.
+`rutina-completa.json` y `privado.json` (con datos médicos) y los historiales exportados.
 
 ---
 

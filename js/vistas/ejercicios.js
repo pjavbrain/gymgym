@@ -14,12 +14,12 @@ const ETIQUETA_ESTADO = {
 export async function montar(cont, { id }) {
   limpiar(cont);
   const dia = getDia(id);
-  if (!dia) { irA('#/'); return; }
+  if (!dia) { irA('#/gym'); return; }
   const { nombre, foco } = partesDia(dia);
   const nombreMin = nombre.toLowerCase();
 
   cont.appendChild(el('div', { class: 'cabeza' }, [
-    el('button', { class: 'volver', text: '‹', 'aria-label': 'Volver a los días', onclick: () => irA('#/') }),
+    el('button', { class: 'volver', text: '‹', 'aria-label': 'Volver a los días', onclick: () => irA('#/gym') }),
     el('div', {}, [
       el('h1', { class: 'titulo titulo-pantalla', text: nombre }),
       foco && el('p', { class: 'subtitulo', text: foco }),
@@ -30,7 +30,7 @@ export async function montar(cont, { id }) {
     setSesionActiva(false);
     cont.appendChild(el('div', { class: 'vacio' }, [
       el('p', { text: `El ${nombreMin} no tiene ejercicios en tu rutina.` }),
-      el('button', { class: 'btn', text: 'Elegir otro día', onclick: () => irA('#/') }),
+      el('button', { class: 'btn', text: 'Elegir otro día', onclick: () => irA('#/gym') }),
     ]));
     return;
   }
@@ -103,7 +103,7 @@ export async function montar(cont, { id }) {
       await cerrarSesion(sesion.id);
       setSesionActiva(false);
       toast(`${nombre} cerrado`);
-      irA('#/');
+      irA('#/gym');
     },
   }));
 }

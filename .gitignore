@@ -11,3 +11,6 @@ rutina-completa.json
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Consideraciones y progresion de las rutinas de casa: datos medicos, solo local
+privado.json

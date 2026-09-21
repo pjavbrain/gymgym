@@ -28,7 +28,7 @@ export async function montar(cont, { id, ejId }) {
 
   const dia = getDia(id);
   const ej = getEjercicio(id, ejId);
-  if (!dia || !ej) { irA('#/'); return; }
+  if (!dia || !ej) { irA('#/gym'); return; }
 
   const sesion = await getSesionAbierta();
   if (!sesion || sesion.diaId !== id) { irA(`#/dia/${id}`); return; }

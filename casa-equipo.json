@@ -1,0 +1,213 @@
+{
+  "modo": "casa-equipo",
+  "nombre": "Casa con equipo",
+  "equipo": [
+    "banda elástica ancha (mini band)",
+    "banda elástica delgada"
+  ],
+  "sesion": {
+    "nombre": "Cuerpo completo en casa",
+    "grupos": [
+      "pecho",
+      "espalda",
+      "trapecio",
+      "bíceps",
+      "tríceps",
+      "glúteo",
+      "cuádriceps",
+      "tibial anterior",
+      "hombro posterior"
+    ],
+    "bloques": [
+      {
+        "tipo": "activacion",
+        "nombre": "Activación",
+        "ejercicios": [
+          {
+            "id": "ce-tibialis-raises",
+            "nombre": "Tibialis raises contra la pared",
+            "grupoMuscular": "tibial anterior",
+            "repeticiones": "20",
+            "pesoObjetivo": "",
+            "cue": "Talones adelantados, espalda en la pared.",
+            "videoUrl": "",
+            "notas": "Más fácil: acerca los talones a la pared. Más difícil: aléjalos.",
+            "ejecucion": [
+              "Apoya la espalda en la pared.",
+              "Adelanta los talones un paso.",
+              "Sube las puntas de los pies lo más alto que puedas.",
+              "Bájalas con control.",
+              "Evita: despegar la espalda de la pared."
+            ]
+          },
+          {
+            "id": "ce-paso-lateral-banda",
+            "nombre": "Paso lateral con banda ancha",
+            "grupoMuscular": "glúteo",
+            "repeticiones": "15 por lado",
+            "pesoObjetivo": "banda ancha",
+            "cue": "Rodillas empujando hacia afuera siempre.",
+            "videoUrl": "",
+            "notas": "Banda sobre las rodillas.",
+            "ejecucion": [
+              "Coloca la banda sobre las rodillas.",
+              "Flexiona un poco cadera y rodillas.",
+              "Da pasos laterales cortos manteniendo tensión.",
+              "Evita: juntar las rodillas entre pasos."
+            ]
+          },
+          {
+            "id": "ce-puente-gluteo-banda",
+            "nombre": "Puente de glúteo con banda ancha",
+            "grupoMuscular": "glúteo",
+            "repeticiones": "20",
+            "pesoObjetivo": "banda ancha",
+            "cue": "Pausa de 2 s arriba.",
+            "videoUrl": "",
+            "notas": "Banda sobre las rodillas.",
+            "ejecucion": [
+              "Acuéstate boca arriba con los pies apoyados.",
+              "Empuja las rodillas hacia afuera contra la banda.",
+              "Sube la cadera apretando el glúteo.",
+              "Sostén 2 s arriba y baja con control.",
+              "Evita: arquear la zona lumbar al subir."
+            ]
+          },
+          {
+            "id": "ce-split-squat-atg",
+            "nombre": "Split squat ATG asistido",
+            "grupoMuscular": "cuádriceps",
+            "repeticiones": "8 por pierna",
+            "pesoObjetivo": "",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "Apoya una mano en la silla. Baja solo hasta el rango que controles.",
+            "ejecucion": [
+              "Colócate en posición de zancada junto a la silla.",
+              "Apoya una mano en la silla.",
+              "Baja despacio llevando la rodilla delantera hacia adelante.",
+              "Sube empujando con la pierna de adelante.",
+              "Evita: rebotar abajo."
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "circuito",
+        "nombre": "Circuito",
+        "rondas": 3,
+        "descansoEntreRondas": 30,
+        "ejercicios": [
+          {
+            "id": "ce-flexiones-tempo",
+            "nombre": "Flexiones con tempo 3-1-1",
+            "grupoMuscular": "pecho",
+            "repeticiones": "RIR 1-2",
+            "pesoObjetivo": "",
+            "cue": "Pausa abajo.",
+            "videoUrl": "",
+            "notas": "Más fácil: inclinadas. Más difícil: pies en la silla.",
+            "ejecucion": [
+              "Coloca las manos algo más anchas que los hombros.",
+              "Baja en 3 s.",
+              "Pausa 1 s abajo.",
+              "Sube en 1 s.",
+              "Evita: dejar caer la cadera."
+            ]
+          },
+          {
+            "id": "ce-hip-thrust-unilateral",
+            "nombre": "Hip thrust unilateral en sofá",
+            "grupoMuscular": "glúteo",
+            "repeticiones": "12-15 por pierna",
+            "pesoObjetivo": "",
+            "cue": "Pausa arriba.",
+            "videoUrl": "",
+            "notas": "Espalda alta apoyada en el sofá.",
+            "ejecucion": [
+              "Apoya la espalda alta en el borde del sofá.",
+              "Apoya un pie y eleva el otro.",
+              "Sube la cadera hasta alinearla con el tronco.",
+              "Pausa arriba y baja con control.",
+              "Evita: empujar con la zona lumbar en lugar del glúteo."
+            ]
+          },
+          {
+            "id": "ce-remo-banda-encogimiento",
+            "nombre": "Remo inclinado con banda pisada + encogimiento",
+            "grupoMuscular": "trapecio",
+            "repeticiones": "15-20",
+            "pesoObjetivo": "banda elástica",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Pisa la banda con ambos pies.",
+              "Inclina el tronco con la espalda recta.",
+              "Rema llevando los codos hacia atrás.",
+              "Arriba, sube los hombros hacia las orejas.",
+              "Evita: redondear la espalda."
+            ]
+          },
+          {
+            "id": "ce-curl-banda",
+            "nombre": "Curl con banda pisada",
+            "grupoMuscular": "bíceps",
+            "repeticiones": "al fallo técnico (15-25)",
+            "pesoObjetivo": "banda elástica",
+            "cue": "Bajada en 3 s.",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Pisa la banda con ambos pies.",
+              "Pega los codos al cuerpo.",
+              "Sube flexionando los codos.",
+              "Baja en 3 s.",
+              "Evita: balancear el tronco."
+            ]
+          },
+          {
+            "id": "ce-extension-triceps-banda",
+            "nombre": "Extensión de tríceps sobre la cabeza con banda",
+            "grupoMuscular": "tríceps",
+            "repeticiones": "al fallo técnico (15-25)",
+            "pesoObjetivo": "banda elástica",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Pisa la banda con un pie o sujétala en la espalda baja.",
+              "Lleva las manos detrás de la cabeza.",
+              "Extiende los codos hacia arriba.",
+              "Baja con control.",
+              "Evita: abrir los codos hacia los lados."
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "cierre",
+        "nombre": "Cierre",
+        "ejercicios": [
+          {
+            "id": "ce-pull-aparts",
+            "nombre": "Pull-aparts con banda",
+            "grupoMuscular": "hombro posterior",
+            "repeticiones": "al fallo",
+            "pesoObjetivo": "banda delgada",
+            "cue": "",
+            "videoUrl": "",
+            "notas": "",
+            "ejecucion": [
+              "Sujeta la banda con los brazos estirados al frente.",
+              "Separa las manos hasta tocar el pecho con la banda.",
+              "Junta los omóplatos al final.",
+              "Vuelve con control.",
+              "Evita: subir los hombros hacia las orejas."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

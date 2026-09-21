@@ -11,7 +11,13 @@ export async function montar(cont) {
   limpiar(cont);
   const hoyId = IDS_SEMANA[new Date().getDay()];
 
-  cont.appendChild(el('h1', { class: 'titulo titulo-pantalla titulo-inicio', text: 'Elige el día' }));
+  cont.appendChild(el('div', { class: 'cabeza' }, [
+    el('button', { class: 'volver', text: '‹', 'aria-label': 'Volver a los modos', onclick: () => irA('#/') }),
+    el('div', {}, [
+      el('h1', { class: 'titulo titulo-pantalla', text: 'Elige el día' }),
+      el('p', { class: 'subtitulo', text: 'Gimnasio' }),
+    ]),
+  ]));
 
   const abierta = await getSesionAbierta();
   if (abierta) {

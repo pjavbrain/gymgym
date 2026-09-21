@@ -3,9 +3,12 @@
 import { cargarRutina } from './rutina.js';
 import { desbloquearAudio } from './sonido.js';
 import { descargarHistorial } from './exportar.js';
+import { abrirAyuda } from './ayuda.js';
 import { toast, plural } from './ui.js';
 
+import * as vistaModos from './vistas/modos.js';
 import * as vistaDias from './vistas/dias.js';
+import * as vistaCasa from './vistas/casa.js';
 import * as vistaEjercicios from './vistas/ejercicios.js';
 import * as vistaEjercicio from './vistas/ejercicio.js';
 
@@ -23,16 +26,20 @@ let cadenaRender = Promise.resolve();
 function parseHash() {
   const h = location.hash || '#/';
   const partes = h.replace(/^#\//, '').split('/').filter(Boolean);
-  // ''            -> dias
+  // ''            -> modos
+  // gym           -> dias
+  // casa/:modo    -> sesion guiada de casa
   // dia/:id       -> ejercicios
   // dia/:id/ej/:e -> ejercicio
+  if (partes[0] === 'gym') return { vista: vistaDias, params: {} };
+  if (partes[0] === 'casa' && partes[1]) return { vista: vistaCasa, params: { modo: partes[1] } };
   if (partes[0] === 'dia' && partes[2] === 'ej' && partes[3]) {
     return { vista: vistaEjercicio, params: { id: partes[1], ejId: partes[3] } };
   }
   if (partes[0] === 'dia' && partes[1]) {
     return { vista: vistaEjercicios, params: { id: partes[1] } };
   }
-  return { vista: vistaDias, params: {} };
+  return { vista: vistaModos, params: {} };
 }
 
 // Serializa los render para que dos navegaciones no se pisen (evita listas duplicadas).
@@ -88,6 +95,7 @@ document.addEventListener('visibilitychange', () => {
 
 // -------- header --------
 document.getElementById('btn-inicio').addEventListener('click', () => irA('#/'));
+document.getElementById('btn-ayuda').addEventListener('click', abrirAyuda);
 document.getElementById('btn-exportar').addEventListener('click', async () => {
   try {
     const r = await descargarHistorial();
