@@ -60,3 +60,11 @@ export function fmtTiempo(seg) {
   const s = seg % 60;
   return m + ':' + String(s).padStart(2, '0');
 }
+
+// Duracion en palabras para botones: 30 -> "30 s", 240 -> "4 min", 90 -> "1 min 30 s"
+export function textoDuracion(seg) {
+  if (seg < 60) return `${seg} s`;
+  const m = Math.floor(seg / 60);
+  const s = seg % 60;
+  return s ? `${m} min ${s} s` : `${m} min`;
+}

@@ -1,9 +1,10 @@
 // Vista 0: elegir el modo de entrenamiento (gimnasio, casa con equipo, casa sin equipo).
 
-import { el, limpiar } from '../ui.js';
+import { el, limpiar, toast, plural } from '../ui.js';
 import { getDia, partesDia } from '../rutina.js';
 import { getSesionAbierta } from '../db.js';
 import { progresoCasa } from './casa.js';
+import { leerHistorial, importarHistorial } from '../exportar.js';
 import { irA } from '../app.js';
 
 const MODOS = [
@@ -41,4 +42,29 @@ export async function montar(cont) {
     ]));
   }
   cont.appendChild(lista);
+
+  // Importar un historial exportado antes (por ejemplo, desde otra direccion de la app).
+  const selector = el('input', {
+    type: 'file', accept: 'application/json,.json', hidden: true,
+    onchange: async (ev) => {
+      const archivo = ev.target.files[0];
+      ev.target.value = '';
+      if (!archivo) return;
+      try {
+        const h = await leerHistorial(archivo);
+        const detalle = `${plural(h.sesiones.length, 'sesión', 'sesiones')} y ${plural(h.series.length, 'serie', 'series')}`;
+        if (!confirm(`¿Importar ${detalle}? Se suman a lo que ya tienes; no se borra nada.`)) return;
+        await importarHistorial(h);
+        toast(`Historial importado: ${detalle}`);
+        montar(cont);
+      } catch (e) {
+        toast(e.message || 'No se pudo importar. Vuelve a intentarlo.');
+        console.error(e);
+      }
+    },
+  });
+  cont.appendChild(selector);
+  cont.appendChild(el('button', {
+    class: 'btn btn-importar', text: 'Importar historial', onclick: () => selector.click(),
+  }));
 }

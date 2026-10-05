@@ -4,7 +4,9 @@ import { cargarRutina } from './rutina.js';
 import { desbloquearAudio } from './sonido.js';
 import { descargarHistorial } from './exportar.js';
 import { abrirAyuda } from './ayuda.js';
-import { toast, plural } from './ui.js';
+import { el, toast, plural } from './ui.js';
+import * as reloj from './reloj.js';
+import { fmtTiempo } from './timer.js';
 
 import * as vistaModos from './vistas/modos.js';
 import * as vistaDias from './vistas/dias.js';
@@ -105,6 +107,45 @@ document.getElementById('btn-exportar').addEventListener('click', async () => {
     console.error(e);
   }
 });
+
+// -------- reloj en la barra: se ve en toda pantalla que no sea la de su ejercicio --------
+const chipTipo = el('span', { class: 'reloj-tipo' });
+const chipNombre = el('span', { class: 'reloj-nombre' });
+const chipCifra = el('span', { class: 'reloj-cifra' });
+const chipIr = el('button', {
+  class: 'reloj-ir', type: 'button',
+  onclick: () => {
+    const e = reloj.estado();
+    if (e) irA(rutaDelReloj(e));
+  },
+}, [chipTipo, chipNombre, chipCifra]);
+const chipCerrar = el('button', {
+  class: 'reloj-cerrar', type: 'button', text: '×', 'aria-label': 'Cerrar el reloj',
+  onclick: () => reloj.detener(),
+});
+const chip = el('div', { class: 'reloj-chip', hidden: true }, [chipIr, chipCerrar]);
+document.querySelector('.app-header').appendChild(chip);
+
+function rutaDelReloj(e) {
+  return `#/dia/${e.diaId}/ej/${e.ejId}`;
+}
+
+function pintarChip(e) {
+  const visible = !!e && location.hash !== rutaDelReloj(e);
+  chip.hidden = !visible;
+  if (!visible) return;
+  const trabajo = e.tipo === 'trabajo';
+  chip.classList.toggle('reloj-chip--trabajo', trabajo);
+  chip.classList.toggle('reloj-chip--fin', e.terminado);
+  const tipo = trabajo ? 'Tiempo' : 'Descanso';
+  const texto = e.terminado ? `${tipo} terminado` : tipo;
+  if (chipTipo.textContent !== texto) chipTipo.textContent = texto;
+  if (chipNombre.textContent !== e.nombre) chipNombre.textContent = e.nombre;
+  chipCifra.textContent = fmtTiempo(e.restante);
+}
+
+reloj.suscribir(pintarChip);
+window.addEventListener('hashchange', () => pintarChip(reloj.estado()));
 
 // -------- desbloqueo de audio en el primer toque --------
 window.addEventListener('pointerdown', function once() {

@@ -30,9 +30,10 @@ js/app.js             arranque, router por hash, Wake Lock, exportar, registro d
 js/db.js              IndexedDB: sesiones, series, estadoEjercicios, export/import
 js/rutina.js          carga rutina.json + helpers de interpretación
 js/ui.js              el(), limpiar(), toast(), plural(), fmtNum(), aNumero()
-js/timer.js           cuenta atrás contra Date.now()
+js/timer.js           cuenta atrás contra Date.now() (rutinas de casa) y formato de tiempos
+js/reloj.js           reloj global del gimnasio (descanso y tiempo de trabajo); persiste en localStorage `gymgym-reloj`
 js/sonido.js          beeps con WebAudio + vibrate
-js/exportar.js        descarga del historial
+js/exportar.js        descarga del historial y lectura/importación (suma, no reemplaza)
 js/ayuda.js           boton Ayuda: glosario en un <dialog>, no una ruta (no corta el descanso)
 js/glosario.js        contenido del glosario (solo tecnica, repo publico)
 js/vistas/            una vista por pantalla; cada una exporta montar(cont, params) y opcionalmente desmontar()
@@ -125,4 +126,4 @@ powershell -ExecutionPolicy Bypass -File tools/generar-iconos.ps1
 
 ## Pendiente (fase 2)
 
-Resumen de sesión al cerrar el día · botón importar (`importarTodo` ya existe en `db.js`) · pantalla de consideraciones/progresión (sin publicar datos médicos) · cuenta atrás para ejercicios por tiempo.
+Resumen de sesión al cerrar el día · pantalla de consideraciones/progresión (sin publicar datos médicos) · tipo de equipo por ejercicio y pesos escritos (pausado).

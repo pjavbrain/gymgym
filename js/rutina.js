@@ -80,6 +80,15 @@ export function unidadReps(ej) {
   return 'reps';
 }
 
+// Segundos del cronometro de un ejercicio medido en tiempo ("30-45 s" -> 30, "4 min" -> 240).
+// Con rango toma el menor. null si se mide en repeticiones.
+export function segundosObjetivo(ej) {
+  const unidad = unidadReps(ej);
+  const n = primerNumero(ej.repeticiones);
+  if (unidad === 'reps' || n == null || n <= 0) return null;
+  return Math.round(unidad === 'min' ? n * 60 : n);
+}
+
 // true si el texto es solo un numero o rango ("5", "6-8")
 export function esRangoPuro(texto) {
   return /^\s*\d+(\s*[-–]\s*\d+)?\s*$/.test(String(texto || ''));

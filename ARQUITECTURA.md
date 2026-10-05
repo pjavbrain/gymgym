@@ -42,7 +42,7 @@ Ordenado de más a menos importante. Líneas contadas el 13/09/2026, incluidas l
 |---|---|---|---|
 | 1 | `index.html` | La puerta de entrada: la página que abre el navegador y que carga todo lo demás. | 30 |
 | 2 | `js/app.js` | Arranca la app, decide qué pantalla mostrar y mantiene la pantalla encendida durante el entrenamiento. | 132 |
-| 3 | `js/vistas/ejercicio.js` | La pantalla donde anotas peso y repeticiones, con la cuenta atrás del descanso. | 305 |
+| 3 | `js/vistas/ejercicio.js` | La pantalla donde anotas peso y repeticiones, con el descanso, el cronómetro de los ejercicios por tiempo, "Vez pasada" y "Sigue". | 340 |
 | 4 | `js/db.js` | Guarda y recupera tus entrenamientos en la memoria interna del teléfono. | 232 |
 | 5 | `js/rutina.js` | Lee `rutina.json` y responde preguntas como "¿qué ejercicios tiene el martes?". | 86 |
 | 6 | `css/styles.css` | Cómo se ve todo: colores, letras, tamaños de botones y distribución. | 426 |
@@ -52,10 +52,11 @@ Ordenado de más a menos importante. Líneas contadas el 13/09/2026, incluidas l
 | 8c | `js/vistas/casa.js` | La sesión de casa guiada paso a paso: activación, circuito por rondas con descanso entre rondas y cierre. Sin historial. | 266 |
 | 8d | `js/ayuda.js` | El botón Ayuda: abre el glosario en un panel encima de la pantalla actual (no es una ruta, así el descanso sigue corriendo). | 45 |
 | 8e | `js/glosario.js` | El contenido del glosario: términos de la rutina y nombres de ejercicios. Solo técnica, nada médico. | 80 |
-| 9 | `js/timer.js` | La cuenta regresiva del descanso, sin atrasarse aunque el teléfono vaya lento. | 62 |
+| 9 | `js/timer.js` | La cuenta regresiva (la usan las rutinas de casa), sin atrasarse aunque el teléfono vaya lento. | 70 |
+| 9b | `js/reloj.js` | El reloj del gimnasio (descanso y tiempo de trabajo). Vive fuera de las pantallas: sigue al salir del ejercicio, suena al terminar y se guarda en `localStorage` (`gymgym-reloj`). | 140 |
 | 10 | `sw.js` | Guarda una copia de la app en el teléfono para que funcione sin internet. | 64 |
-| 11 | `js/exportar.js` | Descarga todo tu historial en un archivo de respaldo. | 27 |
-| 12 | `js/sonido.js` | Los pitidos al terminar el descanso (y la vibración, que el iPhone ignora). | 51 |
+| 11 | `js/exportar.js` | Descarga todo tu historial en un archivo de respaldo, y lee uno para sumarlo al actual (botón "Importar historial" de la primera pantalla). | 70 |
+| 12 | `js/sonido.js` | Los pitidos: fin del descanso (tres cortos), cuenta final 3-2-1 y fin del tiempo de trabajo (uno largo). La vibración la ignora el iPhone. | 75 |
 | 13 | `js/ui.js` | Ayudas pequeñas que usan todas las pantallas: crear botones, avisos, números con coma. | 60 |
 | 14 | `tools/servir.ps1` | Enciende en tu PC un servidor de prueba para ver la app antes de publicarla. | 59 |
 | 15 | `tools/generar-iconos.ps1` | Dibuja los íconos de la app (el que se usa). | 48 |
@@ -95,6 +96,7 @@ index.html
          ├── js/rutina.js  ← rutina.json, casa-equipo.json, casa-sin-equipo.json
          ├── js/db.js      ↔ memoria interna del teléfono (IndexedDB)
          ├── js/exportar.js → js/db.js
+         ├── js/reloj.js   → js/sonido.js   (la barra muestra el reloj en toda pantalla)
          ├── js/sonido.js
          ├── js/ui.js
          └── pantallas:
@@ -104,7 +106,7 @@ index.html
                js/vistas/dias.js         #/gym
                js/vistas/ejercicios.js   #/dia/mar
                js/vistas/ejercicio.js    #/dia/mar/ej/mar-hip-thrust
-                     └── js/timer.js
+                     └── js/reloj.js
 
 sw.js  → guarda copia de todo lo anterior para funcionar sin internet
 ```
@@ -138,8 +140,12 @@ La parte después de `#` en la dirección decide la pantalla. `app.js` la lee y 
 4. **Se guarda.** `js/db.js` escribe en el cajón `series`: entrenamiento, ejercicio, número de serie, peso, repeticiones y hora. Si corriges la misma serie, la reemplaza en vez de duplicarla.
 5. **Cambia el estado.** `db.js` marca el ejercicio como "en curso".
 6. **Confirmación.** `js/ui.js` muestra "Serie 1 guardada" (solo cuando la serie ya quedó escrita) y `ejercicio.js` pasa a "Serie 2 de 3".
-7. **Descanso automático.** `ejercicio.js` cambia los botones por la cuenta atrás. El tiempo sale de `js/rutina.js` (90 s si el ejercicio no dice nada) y lo cuenta `js/timer.js`.
+7. **Descanso automático.** `ejercicio.js` le pide a `js/reloj.js` que arranque el descanso (90 s si el ejercicio no dice nada) y cambia los botones por la cuenta atrás. El reloj no depende de la pantalla: si sales del ejercicio, una barra arriba muestra el tiempo que falta y al tocarla vuelves.
 8. **Fin del descanso.** `js/sonido.js` hace sonar tres pitidos, el recuadro se pone verde y a los 5 s vuelve el botón "Guardar serie 2".
+
+**Ejercicios por tiempo.** Si el ejercicio se mide en segundos o minutos (bici, caminata, wall sits), aparece "Iniciar 30 s" (el menor valor del rango, ajustable con −/+). El reloj pita 3-2-1 y al final suena un pitido largo, distinto al del descanso. En series medidas en segundos, al terminar o parar deja los segundos hechos en el campo para guardarlos.
+
+**Vez pasada y Sigue.** El peso de la sesión anterior se muestra grande ("82,5 kg × 6, 6, 5") y, bajo los botones, una línea dice qué ejercicio viene después.
 
 > ⚠️ **Vibración:** el código la pide, pero Safari en iPhone no deja vibrar a las páginas web. En iPhone solo hay sonido.
 
@@ -184,14 +190,15 @@ El código, `rutina.json` sin datos médicos y los íconos.
 | Series con el aviso "guardada" | ✅ A salvo. Sobreviven al cierre, al apagado y al paso de los días. |
 | Entrenamiento abierto | ✅ Sigue abierto hasta que lo cierres tú. |
 | Números ajustados sin tocar "Guardar" | ❌ Se pierden. |
-| Cuenta regresiva del descanso | ❌ Se pierde; solo existe con la pantalla abierta. |
-| Descanso que termina con la app en segundo plano | ⚠️ No suena. Al volver, el tiempo ya avanzó correctamente. |
+| Reloj (descanso o tiempo) al salir del ejercicio | ✅ Sigue corriendo y suena al terminar; una barra arriba lo muestra. |
+| Reloj si iOS cierra la app | ✅ Se recupera al abrirla (si terminó hace menos de 30 min). |
+| Reloj que termina con la app en segundo plano | ⚠️ No suena. Al volver, el tiempo ya avanzó correctamente. |
 
 **Al volver a abrir:** si el iPhone cerró la app, arrancas en "Elige el día" con el aviso "Tienes el martes sin cerrar". Al continuar, `ejercicios.js` retoma el entrenamiento y `ejercicio.js` te deja en la serie que sigue.
 
 **Lo único que borra tus datos:** eliminar la app de la pantalla de inicio, o borrar los datos de sitios web en los ajustes de Safari. Por eso conviene tocar **Exportar** cada tanto y guardar el archivo en otro lado.
 
-> Hoy existe exportar, pero **no importar**: la función está escrita en `db.js` (`importarTodo`), pero todavía no tiene botón.
+> Exportar e importar existen. "Importar historial" (primera pantalla) **suma** el archivo a lo que ya tienes: no borra nada, y una sesión que venía abierta se importa cerrada.
 
 ---
 
@@ -208,6 +215,4 @@ El código, `rutina.json` sin datos médicos y los íconos.
 ## 9. Lo que falta (fase 2)
 
 - Resumen de la sesión al cerrar el día.
-- Botón para importar un historial exportado.
 - Pantalla con consideraciones y progresión (hoy solo en `rutina-completa.json`).
-- Cuenta regresiva para ejercicios por tiempo (bici, caminata).

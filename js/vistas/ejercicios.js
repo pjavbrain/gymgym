@@ -3,6 +3,7 @@
 import { el, limpiar, toast } from '../ui.js';
 import { getDia, esPorTiempo, numSeries, partesDia, rangoCorto } from '../rutina.js';
 import { asegurarSesion, cerrarSesion, getEstadosDeSesion } from '../db.js';
+import { detener as detenerReloj } from '../reloj.js';
 import { irA, setSesionActiva } from '../app.js';
 
 const ETIQUETA_ESTADO = {
@@ -49,7 +50,7 @@ export async function montar(cont, { id }) {
       }),
       el('button', {
         class: 'btn', text: `Cerrar el ${otroNombre} y empezar`,
-        onclick: async () => { await cerrarSesion(otra.id); montar(cont, { id }); },
+        onclick: async () => { await cerrarSesion(otra.id); detenerReloj(); montar(cont, { id }); },
       }),
     ]));
     return;
@@ -101,6 +102,7 @@ export async function montar(cont, { id }) {
     onclick: async () => {
       if (!confirm(`¿Cerrar el ${nombreMin}? Lo registrado queda guardado.`)) return;
       await cerrarSesion(sesion.id);
+      detenerReloj();
       setSesionActiva(false);
       toast(`${nombre} cerrado`);
       irA('#/gym');

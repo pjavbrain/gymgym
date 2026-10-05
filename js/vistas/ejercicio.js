@@ -1,25 +1,28 @@
-// Vistas 3-7: registro de series de un ejercicio + temporizador de descanso.
+// Vistas 3-7: registro de series de un ejercicio + reloj de descanso y de tiempo.
+// El reloj vive en reloj.js: salir de esta pantalla no lo detiene.
 
 import { el, limpiar, toast, fmtFechaCorta, fmtNum, aNumero } from '../ui.js';
 import {
   getDia, getEjercicio, indiceEjercicio, numSeries, esPorTiempo,
   descansoSegundos, primerNumero, partesDia, textoRango, unidadReps, esRangoPuro,
-  pasosEjecucion,
+  pasosEjecucion, segundosObjetivo,
 } from '../rutina.js';
 import {
   getSesionAbierta, getSeriesDeEjercicioEnSesion, getUltimaVez,
   guardarSerie, getEstado, setEstado,
 } from '../db.js';
-import { crearTemporizador, fmtTiempo } from '../timer.js';
-import { avisoFinDescanso } from '../sonido.js';
+import { fmtTiempo, textoDuracion } from '../timer.js';
+import * as reloj from '../reloj.js';
 import { irA, setSesionActiva } from '../app.js';
 
-let temporizador = null;
+let dejarDeEscuchar = null;
 let retornoFin = null;
 
+// Solo suelta lo que es de esta pantalla; el reloj sigue corriendo.
 export function desmontar() {
-  if (temporizador) { temporizador.detener(); temporizador = null; }
+  if (dejarDeEscuchar) { dejarDeEscuchar(); dejarDeEscuchar = null; }
   clearTimeout(retornoFin);
+  retornoFin = null;
 }
 
 export async function montar(cont, { id, ejId }) {
@@ -72,7 +75,7 @@ export async function montar(cont, { id, ejId }) {
     el('dt', { text: 'Objetivo' }),
     el('dd', { text: objetivo }),
     el('dt', { text: 'Vez pasada' }),
-    ddVezPasada(ultima),
+    ddVezPasada(ultima, unidad),
   ]));
 
   // ---------- carga ----------
@@ -91,33 +94,42 @@ export async function montar(cont, { id, ejId }) {
   }
 
   // ---------- acciones (zona del pulgar) ----------
+  // Cronometro: ejercicios por tiempo (bici, caminata) y series medidas en segundos (wall sit).
+  const segObjetivo = segundosObjetivo(ej);
+  const pasoTrabajo = unidad === 'min' ? 60 : 5;
+  let tiempoHecho = false;
+
   const btnGuardar = porTiempo ? null : el('button', { class: 'btn', onclick: onGuardar });
+  const btnIniciar = segObjetivo
+    ? el('button', {
+      class: 'btn', text: `Iniciar ${textoDuracion(segObjetivo)}`,
+      onclick: () => iniciarTrabajo(segObjetivo),
+    })
+    : null;
   const btnDescansar = el('button', {
-    class: 'btn' + (porTiempo ? ' btn-ancho' : ''), text: 'Descansar',
-    onclick: () => iniciarDescanso(descansoSegundos(ej)),
+    class: 'btn', text: 'Descansar', onclick: () => iniciarDescanso(descansoSegundos(ej)),
   });
   const btnCompleto = el('button', { class: 'btn', text: 'Ejercicio completo', onclick: onCompleto });
-  const acciones = el('div', { class: 'acciones' }, [btnGuardar, btnDescansar, btnCompleto]);
+  const botones = [btnGuardar, btnIniciar, btnDescansar, btnCompleto].filter(Boolean);
+  const acciones = el('div', { class: 'acciones' }, botones);
   cont.appendChild(acciones);
 
-  // ---------- descanso: reemplaza a las acciones mientras corre ----------
+  // ---------- reloj: reemplaza a las acciones mientras corre ----------
   const cifra = el('div', { class: 'descanso-cifra', role: 'timer' });
   const descTexto = el('p', { class: 'descanso-texto' });
-  const btnSaltar = el('button', { class: 'btn', text: 'Saltar', onclick: terminarDescanso });
+  const btnMenos = el('button', { class: 'btn', onclick: () => ajustarReloj(-1) });
+  const btnMas = el('button', { class: 'btn', onclick: () => ajustarReloj(1) });
+  const btnSaltar = el('button', { class: 'btn', text: 'Saltar', onclick: terminarReloj });
   const descanso = el('div', { class: 'descanso', hidden: true }, [
-    cifra,
-    descTexto,
-    el('button', {
-      class: 'btn', text: '−30 s', 'aria-label': 'Restar 30 segundos',
-      onclick: () => temporizador && temporizador.sumar(-30),
-    }),
-    el('button', {
-      class: 'btn', text: '+30 s', 'aria-label': 'Sumar 30 segundos',
-      onclick: () => temporizador && temporizador.sumar(30),
-    }),
-    btnSaltar,
+    cifra, descTexto, btnMenos, btnMas, btnSaltar,
   ]);
   cont.appendChild(descanso);
+
+  // ---------- que viene despues ----------
+  const siguiente = dia.ejercicios[indiceEjercicio(id, ejId) + 1];
+  cont.appendChild(el('p', { class: 'sigue' }, siguiente
+    ? [el('span', { class: 'sigue-etiqueta', text: 'Sigue' }), el('span', { class: 'sigue-nombre', text: siguiente.nombre })]
+    : [el('span', { class: 'sigue-nombre', text: 'Último ejercicio del día' })]));
 
   // ---------- extras plegables: como se hace, notas, video ----------
   const extras = el('div', { class: 'extras' });
@@ -143,6 +155,7 @@ export async function montar(cont, { id, ejId }) {
   if (extras.childNodes.length) cont.appendChild(extras);
 
   actualizar();
+  dejarDeEscuchar = reloj.suscribir(pintarReloj);
 
   // ================= funciones internas =================
 
@@ -171,7 +184,16 @@ export async function montar(cont, { id, ejId }) {
 
     // azul mientras quedan series; verde cuando estan todas guardadas
     nombreEl.classList.toggle('serie-nombre--completo', !porTiempo && listo);
-    btnCompleto.className = 'btn' + (listo ? ' btn-principal' : '');
+
+    // El cronometro es lo primero en un ejercicio por tiempo; al terminarlo pasa a ser "completo".
+    const cronometroPrimero = porTiempo && btnIniciar && !tiempoHecho;
+    btnCompleto.className = 'btn' + (listo && !cronometroPrimero ? ' btn-principal' : '');
+    if (btnIniciar) btnIniciar.className = 'btn' + (cronometroPrimero ? ' btn-principal' : '');
+    btnDescansar.className = 'btn';
+
+    // Los botones no principales van de a dos; si sobra uno, ocupa el ancho completo.
+    const secundarios = botones.filter((b) => !b.classList.contains('btn-principal'));
+    if (secundarios.length % 2 === 1) secundarios[secundarios.length - 1].classList.add('btn-ancho');
   }
 
   function prefill() {
@@ -217,67 +239,124 @@ export async function montar(cont, { id, ejId }) {
     if (!corrigiendo) iniciarDescanso(descansoSegundos(ej));
   }
 
+  // El reloj de descanso no se toca: sigue corriendo en la pantalla del siguiente ejercicio.
   async function onCompleto() {
     await setEstado(sesion.id, ej.id, 'completo');
     desmontar();
-    const sig = dia.ejercicios[indiceEjercicio(id, ejId) + 1];
-    irA(sig ? `#/dia/${id}/ej/${sig.id}` : `#/dia/${id}`);
+    irA(siguiente ? `#/dia/${id}/ej/${siguiente.id}` : `#/dia/${id}`);
   }
+
+  // ---------- reloj ----------
 
   function iniciarDescanso(seg) {
-    clearTimeout(retornoFin);
-    acciones.hidden = true;
-    descanso.hidden = false;
-    descanso.classList.remove('descanso--fin');
-    btnSaltar.textContent = 'Saltar';
-    descTexto.textContent = porTiempo || todasGuardadas()
-      ? 'Descanso'
-      : `Descanso antes de la serie ${serieActual}`;
+    reloj.iniciar({ tipo: 'descanso', segundos: seg, diaId: id, ejId: ej.id, nombre: ej.nombre });
+  }
 
-    if (!temporizador) {
-      temporizador = crearTemporizador({
-        onTick: (r) => { cifra.textContent = fmtTiempo(r); },
-        onFin: finDescanso,
-      });
+  function iniciarTrabajo(seg) {
+    reloj.iniciar({ tipo: 'trabajo', segundos: seg, diaId: id, ejId: ej.id, nombre: ej.nombre });
+  }
+
+  // direccion: -1 resta, 1 suma
+  function ajustarReloj(direccion) {
+    const e = reloj.estado();
+    if (!e) return;
+    reloj.sumar(direccion * (e.tipo === 'trabajo' ? pasoTrabajo : 30));
+  }
+
+  // Cierra el reloj de este ejercicio. Si era de tiempo en una serie medida en segundos,
+  // deja los segundos hechos en el campo para guardarlos.
+  function terminarReloj() {
+    clearTimeout(retornoFin);
+    retornoFin = null;
+    const r = reloj.detener();
+    if (r && r.tipo === 'trabajo' && r.transcurrido > 0) {
+      tiempoHecho = true;
+      if (repsInput && unidad === 's') repsInput.value = fmtNum(r.transcurrido);
+      actualizar();
     }
-    temporizador.iniciar(seg);
   }
 
-  function finDescanso() {
-    descanso.classList.add('descanso--fin');
-    btnSaltar.textContent = 'Seguir';
-    descTexto.textContent = porTiempo || todasGuardadas()
-      ? 'Descanso terminado'
-      : `Descanso terminado. Sigue la serie ${serieActual}`;
-    avisoFinDescanso();
-    retornoFin = setTimeout(terminarDescanso, 5000);
-  }
+  // Refleja el reloj en pantalla: solo si es de este ejercicio reemplaza a las acciones.
+  function pintarReloj(e) {
+    const mio = reloj.esDe(e, id, ej.id);
+    acciones.hidden = mio;
+    descanso.hidden = !mio;
+    if (!mio) {
+      clearTimeout(retornoFin);
+      retornoFin = null;
+      return;
+    }
 
-  function terminarDescanso() {
-    clearTimeout(retornoFin);
-    if (temporizador) { temporizador.detener(); temporizador = null; }
-    descanso.hidden = true;
-    descanso.classList.remove('descanso--fin');
-    acciones.hidden = false;
+    const trabajo = e.tipo === 'trabajo';
+    const faltan = !porTiempo && !todasGuardadas();
+    descanso.classList.toggle('descanso--trabajo', trabajo);
+    descanso.classList.toggle('descanso--fin', e.terminado);
+    cifra.textContent = fmtTiempo(e.restante);
+
+    const paso = trabajo ? pasoTrabajo : 30;
+    const unidadPaso = paso >= 60 ? `${paso / 60} min` : `${paso} s`;
+    ponerTexto(btnMenos, `−${unidadPaso}`);
+    ponerTexto(btnMas, `+${unidadPaso}`);
+    btnMenos.setAttribute('aria-label', `Restar ${unidadPaso}`);
+    btnMas.setAttribute('aria-label', `Sumar ${unidadPaso}`);
+
+    if (trabajo) {
+      ponerTexto(descTexto, e.terminado ? 'Tiempo terminado' : 'Tiempo');
+      ponerTexto(btnSaltar, e.terminado ? 'Seguir' : 'Parar');
+    } else {
+      ponerTexto(descTexto, e.terminado
+        ? (faltan ? `Descanso terminado. Sigue la serie ${serieActual}` : 'Descanso terminado')
+        : (faltan ? `Descanso antes de la serie ${serieActual}` : 'Descanso'));
+      ponerTexto(btnSaltar, e.terminado ? 'Seguir' : 'Saltar');
+    }
+
+    // Al terminar, la pantalla vuelve sola a las acciones a los 5 s.
+    if (e.terminado && retornoFin == null) {
+      retornoFin = setTimeout(() => {
+        retornoFin = null;
+        const actual = reloj.estado();
+        if (actual && actual.terminado && reloj.esDe(actual, id, ej.id)) terminarReloj();
+      }, 5000);
+    } else if (!e.terminado && retornoFin != null) {
+      clearTimeout(retornoFin);
+      retornoFin = null;
+    }
   }
+}
+
+// Evita reescribir el mismo texto cada 250 ms (no pisa un toque en curso).
+function ponerTexto(nodo, texto) {
+  if (nodo.textContent !== texto) nodo.textContent = texto;
 }
 
 // ---------- helpers de construccion ----------
 
-function ddVezPasada(ultima) {
+// Peso de la sesion anterior bien visible: "40 kg × 8, 8, 7"; si el peso cambio entre
+// series, una por una ("40 kg × 8", "35 kg × 7"). unidad: 'reps', 's' o 'min'.
+function ddVezPasada(ultima, unidad) {
   if (!ultima) return el('dd', { class: 'vacio-dato', text: 'Sin registros anteriores' });
   const dd = el('dd', {});
-  for (const s of ultima.series) dd.appendChild(el('span', { class: 'vp-serie', text: formatoSerie(s) }));
+  const sufijo = unidad === 'reps' ? '' : ` ${unidad}`;
+  const pesos = ultima.series.map((s) => s.pesoReal);
+  const mismoPeso = pesos[0] != null && pesos.every((p) => p === pesos[0]);
+
+  if (mismoPeso) {
+    const reps = ultima.series.map((s) => (s.repsReal != null ? fmtNum(s.repsReal) : '–')).join(', ');
+    dd.appendChild(el('span', { class: 'vp-peso', text: `${fmtNum(pesos[0])} kg` }));
+    dd.appendChild(el('span', { class: 'vp-serie', text: `× ${reps}${sufijo}` }));
+  } else {
+    for (const s of ultima.series) dd.appendChild(el('span', { class: 'vp-serie', text: formatoSerie(s, sufijo) }));
+  }
   dd.appendChild(el('span', { class: 'vp-fecha', text: fmtFechaCorta(ultima.fecha) }));
   return dd;
 }
 
-function formatoSerie(s) {
+function formatoSerie(s, sufijo) {
   const p = s.pesoReal;
   const r = s.repsReal;
-  if (p != null && r != null) return `${fmtNum(p)}×${fmtNum(r)}`;
+  if (p != null && r != null) return `${fmtNum(p)} kg × ${fmtNum(r)}${sufijo}`;
   if (p != null) return `${fmtNum(p)} kg`;
-  if (r != null) return fmtNum(r);
+  if (r != null) return `${fmtNum(r)}${sufijo}`;
   return '–';
 }
 

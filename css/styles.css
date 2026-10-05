@@ -295,6 +295,15 @@ button { cursor: pointer; touch-action: manipulation; }
 .datos dt { padding-top: 2px; color: var(--polvo); font-size: 0.95rem; }
 .datos dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
 .datos .vacio-dato { color: var(--polvo); font-weight: 400; }
+.vp-peso {
+  margin-right: 10px;
+  font-family: var(--f-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+}
 .vp-serie { margin-right: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vp-fecha { color: var(--polvo); font-size: 0.95rem; font-weight: 400; white-space: nowrap; }
 
@@ -370,6 +379,8 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 .descanso-texto { grid-column: 1 / -1; margin: 0 0 2px; color: var(--polvo); text-align: center; }
 .descanso .btn { min-height: 60px; padding: 8px; font-size: 1.05rem; }
+.descanso--trabajo { border-color: var(--tiza); }
+.descanso--trabajo .descanso-cifra { color: var(--tiza); }
 .descanso--fin { border-color: var(--verde); }
 .descanso--fin .descanso-cifra { color: var(--verde); }
 
@@ -517,3 +528,75 @@ button { cursor: pointer; touch-action: manipulation; }
   line-height: 1.5;
 }
 .ayuda-cerrar { margin-top: 28px; }
+
+/* ===== Siguiente ejercicio, importar y reloj en la barra ===== */
+.sigue {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--linea);
+  color: var(--polvo);
+}
+.sigue-etiqueta { font-size: 0.95rem; }
+.sigue-nombre { color: var(--tiza); font-size: 1.05rem; font-weight: 600; }
+
+.btn-importar { margin-top: 28px; min-height: 56px; color: var(--polvo); }
+
+.app-header { flex-wrap: wrap; row-gap: 0; }
+.reloj-chip {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 8px;
+  margin-top: 4px;
+}
+.reloj-ir {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "tipo cifra" "nombre cifra";
+  align-items: center;
+  column-gap: 12px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 4px 14px;
+  border: 2px solid var(--azul);
+  border-radius: 12px;
+  background: var(--goma);
+  text-align: left;
+}
+.reloj-tipo { grid-area: tipo; color: var(--polvo); font-size: 0.9rem; line-height: 1.2; }
+.reloj-nombre {
+  grid-area: nombre;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reloj-cifra {
+  grid-area: cifra;
+  color: var(--azul);
+  font-family: var(--f-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.reloj-cerrar {
+  flex: none;
+  width: 56px;
+  min-height: 56px;
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.reloj-cerrar:active { background: var(--goma); }
+.reloj-chip--trabajo .reloj-ir { border-color: var(--tiza); }
+.reloj-chip--trabajo .reloj-cifra { color: var(--tiza); }
+.reloj-chip--fin .reloj-ir { border-color: var(--verde); }
+.reloj-chip--fin .reloj-cifra { color: var(--verde); }
