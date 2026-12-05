@@ -99,7 +99,7 @@ powershell -ExecutionPolicy Bypass -File tools/generar-iconos.ps1
 ### Diseño (skill `frontend-design` aplicada)
 - Tokens en `:root` de `styles.css`: caucho `#1c1b19`, goma `#2a2926`, línea `#3b3935`, tiza `#eeece7`, polvo `#a39f97`, azul disco 20 kg `#5a93f2` (descanso, en curso, hoy), verde disco 10 kg `#63b86a` (completo). No agregar colores fuera de los tokens.
 - Tipos: `--f-display` (DIN Condensed → Bahnschrift) para cifras y nombres; `--f-texto` (Avenir Next → Segoe UI) para texto. Solo fuentes del sistema.
-- Botones ≥ 60px de alto (principal 72px). Discos −/+ redondos de 64px: peso de 5 en 5 kg, repeticiones de 1 en 1 (segundos de 5 en 5).
+- Botones ≥ 60px de alto (principal 72px). Discos −/+ redondos de 64px: peso de 1 en 1 kg, repeticiones de 1 en 1 (segundos de 5 en 5).
 - Listas con reglas, no tarjetas. Etiquetas en minúscula normal: **sin MAYÚSCULAS espaciadas, sin "·" como separador, sin "›" o "→" al final de botones**.
 - Descanso en la zona del pulgar; avisos (`toast`) arriba.
 - Título del ejercicio en la pantalla de series: azul mientras faltan series, verde cuando están todas guardadas (`serie-nombre--completo`).
@@ -123,6 +123,9 @@ powershell -ExecutionPolicy Bypass -File tools/generar-iconos.ps1
 - Commit solo cuando el usuario lo pida.
 - En PowerShell 5.1, los mensajes con comillas se rompen: escribir el mensaje en un archivo y usar `git commit -F`.
 - Los avisos `LF will be replaced by CRLF` son inofensivos.
+
+- Pantalla de serie: arriba "Ejercicio N de M" y tramos del dia (verde completo, azul el actual). Si la vez pasada todas las series llegaron al tope del rango, muestra "Sube el peso" (progresion doble, `llegoAlTope`).
+- El dia `noche` (terapia de rodilla) va despues del domingo en `rutina.json`; no corresponde a un dia de la semana.
 
 ## Pendiente (fase 2)
 

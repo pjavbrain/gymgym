@@ -256,6 +256,9 @@ button { cursor: pointer; touch-action: manipulation; }
 /* ===== Pantalla de serie ===== */
 .serie-cabeza { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .serie-dia { color: var(--polvo); }
+.serie-avance { margin-left: auto; color: var(--polvo); font-family: var(--f-display); font-stretch: 75%; font-size: 1.25rem; }
+.tramos--serie { margin: 0 0 14px; }
+.sube-peso { color: var(--verde); font-weight: 600; }
 
 .serie-nombre {
   margin: 0;

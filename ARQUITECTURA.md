@@ -135,7 +135,7 @@ La parte después de `#` en la dirección decide la pantalla. `app.js` la lee y 
 ## 5. Recorrido B: registro una serie
 
 1. **Entras a un ejercicio.** `js/vistas/ejercicio.js` pregunta a `js/db.js` por el entrenamiento abierto, las series ya guardadas hoy (para saber si vas en la 1, 2 o 3) y lo que hiciste la última vez. Dibuja la pantalla y sugiere peso y repeticiones. Debajo de los botones deja dos desplegables cerrados: "Cómo se hace" (los pasos del campo `ejecucion` de `rutina.json`) y "Notas".
-2. **Ajustas con − y +.** El peso cambia de 5 en 5 kg y las repeticiones de 1 en 1. Lo maneja `ejercicio.js`. **Todavía no se guarda nada.**
+2. **Ajustas con − y +.** El peso cambia de 1 en 1 kg y las repeticiones de 1 en 1. Lo maneja `ejercicio.js`. **Todavía no se guarda nada.**
 3. **Tocas "Guardar serie 1".** Lo recibe `ejercicio.js`: bloquea el botón un instante (contra el doble toque) y le pide a `js/ui.js` que convierta "82,5" en 82.5.
 4. **Se guarda.** `js/db.js` escribe en el cajón `series`: entrenamiento, ejercicio, número de serie, peso, repeticiones y hora. Si corriges la misma serie, la reemplaza en vez de duplicarla.
 5. **Cambia el estado.** `db.js` marca el ejercicio como "en curso".

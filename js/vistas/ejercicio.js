@@ -9,7 +9,7 @@ import {
 } from '../rutina.js';
 import {
   getSesionAbierta, getSeriesDeEjercicioEnSesion, getUltimaVez,
-  guardarSerie, getEstado, setEstado,
+  guardarSerie, getEstado, setEstado, getEstadosDeSesion,
 } from '../db.js';
 import { fmtTiempo, textoDuracion } from '../timer.js';
 import * as reloj from '../reloj.js';
@@ -49,6 +49,8 @@ export async function montar(cont, { id, ejId }) {
   if (serieActual > total) serieActual = total;
 
   const nombreDia = partesDia(dia).nombre;
+  const estados = await getEstadosDeSesion(sesion.id);
+  const posicion = indiceEjercicio(id, ejId);
 
   // ---------- esencial: nombre, cue, serie, objetivo, vez pasada ----------
   cont.appendChild(el('div', { class: 'serie-cabeza' }, [
@@ -57,7 +59,15 @@ export async function montar(cont, { id, ejId }) {
       onclick: () => irA(`#/dia/${id}`),
     }),
     el('span', { class: 'serie-dia', text: nombreDia }),
+    el('span', { class: 'serie-avance', text: `Ejercicio ${posicion + 1} de ${dia.ejercicios.length}` }),
   ]));
+  // avance del dia: un tramo por ejercicio (verde completo, azul el actual)
+  cont.appendChild(el('div', { class: 'tramos tramos--serie', 'aria-hidden': 'true' },
+    dia.ejercicios.map((e, i) => {
+      const est = estados.get(e.id) || 'pendiente';
+      const cls = est === 'completo' ? 'tramo--completo' : i === posicion ? 'tramo--en-curso' : '';
+      return el('span', { class: `tramo ${cls}` });
+    })));
   const nombreEl = el('h1', { class: 'serie-nombre', text: ej.nombre });
   cont.appendChild(nombreEl);
   if (ej.cue) cont.appendChild(el('p', { class: 'serie-cue', text: ej.cue }));
@@ -76,6 +86,9 @@ export async function montar(cont, { id, ejId }) {
     el('dd', { text: objetivo }),
     el('dt', { text: 'Vez pasada' }),
     ddVezPasada(ultima, unidad),
+    ...(!porTiempo && unidad === 'reps' && llegoAlTope(ultima, total, ej.repeticiones)
+      ? [el('dt', { text: 'Hoy' }), el('dd', { class: 'sube-peso', text: 'Sube el peso: la vez pasada llegaste al tope en todas las series.' })]
+      : []),
   ]));
 
   // ---------- carga ----------
@@ -87,7 +100,7 @@ export async function montar(cont, { id, ejId }) {
     pesoInput = inputCarga('peso-real', 'Peso en kilos');
     repsInput = inputCarga('reps-real', nombreUnidad[0].toUpperCase() + nombreUnidad.slice(1));
     cont.appendChild(el('div', { class: 'carga' }, [
-      filaCarga(pesoInput, 'kg', 5, '5 kg'),
+      filaCarga(pesoInput, 'kg', 1, '1 kg'),
       filaCarga(repsInput, unidad, pasoReps, `${pasoReps} ${unidad === 'reps' ? 'repetición' : nombreUnidad}`),
     ]));
     prefill();
@@ -126,7 +139,7 @@ export async function montar(cont, { id, ejId }) {
   cont.appendChild(descanso);
 
   // ---------- que viene despues ----------
-  const siguiente = dia.ejercicios[indiceEjercicio(id, ejId) + 1];
+  const siguiente = dia.ejercicios[posicion + 1];
   cont.appendChild(el('p', { class: 'sigue' }, siguiente
     ? [el('span', { class: 'sigue-etiqueta', text: 'Sigue' }), el('span', { class: 'sigue-nombre', text: siguiente.nombre })]
     : [el('span', { class: 'sigue-nombre', text: 'Último ejercicio del día' })]));
@@ -349,6 +362,16 @@ function ddVezPasada(ultima, unidad) {
   }
   dd.appendChild(el('span', { class: 'vp-fecha', text: fmtFechaCorta(ultima.fecha) }));
   return dd;
+}
+
+// Progresion doble: si la vez pasada se hicieron todas las series y cada una llego
+// al tope del rango ("6-8" -> 8, "8 por pierna" -> 8), toca subir el peso.
+function llegoAlTope(ultima, total, repeticiones) {
+  if (!ultima || ultima.series.length < total) return false;
+  const m = String(repeticiones || '').match(/(\d+)(?:\s*[-–]\s*(\d+))?/);
+  if (!m) return false;
+  const tope = Number(m[2] || m[1]);
+  return ultima.series.every((s) => s.repsReal != null && s.repsReal >= tope);
 }
 
 function formatoSerie(s, sufijo) {

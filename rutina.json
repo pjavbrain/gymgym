@@ -3,8 +3,33 @@
     {
       "id": "lun",
       "nombre": "Lunes — Torso Fuerza",
-      "grupos": ["pecho", "espalda", "hombro", "trapecio", "tríceps"],
+      "grupos": [
+        "pecho",
+        "espalda",
+        "hombro",
+        "trapecio",
+        "brazos"
+      ],
       "ejercicios": [
+        {
+          "id": "lun-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+          ]
+        },
         {
           "id": "lun-press-banca",
           "nombre": "Press banca con barra",
@@ -13,9 +38,9 @@
           "repeticiones": "5",
           "pesoObjetivo": "",
           "descansoSegundos": 180,
-          "cue": "",
-          "videoUrl": "",
-          "notas": "Sin spotter: usar los topes del rack o la multipower. No fallar solo con barra libre. RIR 1-2.",
+          "cue": "Intenta doblar la barra con las manos: los codos se cierran solos y el hombro queda protegido.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+bench+press",
+          "notas": "Sin seguros en los discos: si te quedas abajo, inclina la barra y deja caer los discos de un lado. RIR 2 fijo: cuando una repetición sale lenta, es la última. En el descanso: pájaros con mancuernas.",
           "ejecucion": [
             "Acuéstate con los ojos bajo la barra, pies firmes en el suelo y glúteos apoyados en el banco.",
             "Junta y baja las escápulas; mantén un arco natural en la espalda alta.",
@@ -27,37 +52,58 @@
           ]
         },
         {
-          "id": "lun-remo-barra",
-          "nombre": "Remo con barra",
+          "id": "lun-pajaros",
+          "nombre": "Pájaros con mancuernas",
+          "grupoMuscular": "hombro posterior",
+          "series": 3,
+          "repeticiones": "12-15",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
+          "cue": "Lleva las mancuernas hacia afuera, lejos del cuerpo, no hacia atrás.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+rear+delt+fly",
+          "notas": "Van en el descanso del press banca. Peso ligero, sin balanceo. RIR 1.",
+          "ejecucion": [
+            "Siéntate en la punta del banco con el pecho inclinado sobre los muslos.",
+            "Una mancuerna en cada mano, palmas enfrentadas, bajo las piernas.",
+            "Codos apenas flexionados y fijos durante todo el movimiento.",
+            "Abre los brazos hacia los costados, empujando las mancuernas lejos de ti.",
+            "Sube hasta que los brazos queden a la altura del torso y aprieta 1 s.",
+            "Baja en 2 segundos sin soltar la tensión.",
+            "Evita: juntar las escápulas al final o impulsarte con el torso."
+          ]
+        },
+        {
+          "id": "lun-remo-mancuerna",
+          "nombre": "Remo con mancuerna a una mano",
           "grupoMuscular": "espalda",
           "series": 3,
-          "repeticiones": "5",
+          "repeticiones": "6-8 por brazo",
           "pesoObjetivo": "",
-          "descansoSegundos": 180,
-          "cue": "",
-          "videoUrl": "",
-          "notas": "Correas obligatorias: no sostener la carga con la fuerza del antebrazo. RIR 1-2.",
+          "descansoSegundos": 150,
+          "cue": "Lleva el codo hacia la cadera, no hacia el techo.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+one+arm+dumbbell+row",
+          "notas": "Correas obligatorias. RIR 1-2.",
           "ejecucion": [
-            "Pies al ancho de la cadera, barra sobre la mitad del pie.",
-            "Pon las correas y agarra la barra algo más ancho que los hombros.",
-            "Lleva la cadera atrás hasta dejar el torso a unos 45°, espalda recta y rodillas algo flexionadas.",
-            "Aprieta el abdomen y tira de la barra hacia el abdomen bajo, llevando los codos atrás.",
-            "Junta las escápulas arriba y baja controlado hasta estirar los brazos.",
-            "Suelta el aire al subir y toma aire al bajar.",
-            "Evita: dar tirones con la cadera, redondear la espalda o levantar el torso para mover más peso."
+            "Apoya una rodilla y la mano del mismo lado en el banco; la otra pierna firme en el suelo.",
+            "Espalda plana, paralela al suelo, y la mancuerna colgando bajo el hombro con la correa puesta.",
+            "Tira llevando el codo hacia la cadera, pegado al cuerpo.",
+            "Sube hasta que la mancuerna llegue al costado de la cintura y aprieta la espalda 1 s.",
+            "Baja en 2 segundos hasta estirar bien el brazo y sentir el dorsal.",
+            "Haz todas las repeticiones con un brazo y luego cambia.",
+            "Evita: girar el torso para subir o tirar con el bíceps."
           ]
         },
         {
           "id": "lun-press-militar",
-          "nombre": "Press militar de pie",
+          "nombre": "Press militar de pie con barra",
           "grupoMuscular": "hombro",
           "series": 3,
           "repeticiones": "5",
           "pesoObjetivo": "",
           "descansoSegundos": 180,
-          "cue": "Glúteo y abdomen apretados, sin arquear la lumbar.",
-          "videoUrl": "",
-          "notas": "RIR 1-2.",
+          "cue": "Al pasar la barra por la cara, mete la cabeza hacia adelante, como asomándote por una ventana.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+overhead+press",
+          "notas": "Glúteo y abdomen apretados, sin arquear la lumbar. RIR 1-2. En el descanso: curl martillo con mancuernas.",
           "ejecucion": [
             "Barra en el rack a la altura de la clavícula; pies al ancho de la cadera.",
             "Agarre apenas más ancho que los hombros, antebrazos verticales.",
@@ -69,82 +115,106 @@
           ]
         },
         {
-          "id": "lun-encogimientos",
-          "nombre": "Encogimientos en multipower",
+          "id": "lun-curl-martillo",
+          "nombre": "Curl martillo con mancuernas",
+          "grupoMuscular": "bíceps",
+          "series": 3,
+          "repeticiones": "10-12",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
+          "cue": "Sube la mancuerna cruzando hacia el hombro contrario.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+cross+body+hammer+curl",
+          "notas": "Va en el descanso del press militar. Opcional: si ese día no te sientes bien, se salta. RIR 2.",
+          "ejecucion": [
+            "De pie, una mancuerna en cada mano con las palmas mirando hacia el cuerpo.",
+            "Codos pegados a los costados y hombros atrás.",
+            "Sube una mancuerna cruzando por delante del cuerpo hacia el hombro contrario.",
+            "Aprieta arriba 1 s sin girar la muñeca.",
+            "Baja en 2 segundos y alterna el brazo.",
+            "Evita: balancear el cuerpo o adelantar el codo."
+          ]
+        },
+        {
+          "id": "lun-encogimientos-mancuernas",
+          "nombre": "Encogimientos con mancuernas",
           "grupoMuscular": "trapecio",
           "series": 3,
           "repeticiones": "6-8",
           "pesoObjetivo": "",
           "descansoSegundos": 120,
-          "cue": "Pausa 1 s arriba, sin rotar los hombros.",
-          "videoUrl": "",
-          "notas": "Zona prioritaria. Barra apoyada en multipower para no depender del agarre. RIR 1-2.",
+          "cue": "Sube recto hacia las orejas y pausa 1 s arriba, sin girar los hombros.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+dumbbell+shrug",
+          "notas": "Zona prioritaria. Correas obligatorias. RIR 1-2.",
           "ejecucion": [
-            "Ajusta la barra de la multipower a la altura de los muslos con los brazos estirados.",
-            "Párate erguido, agarre al ancho de los hombros y brazos rectos y sueltos.",
-            "Sube los hombros hacia las orejas en línea recta, sin flexionar los codos.",
-            "Aguanta 1 segundo arriba apretando el trapecio.",
-            "Baja lento hasta sentir el estiramiento completo.",
-            "Evita: rotar los hombros, adelantar la cabeza o ayudarte con las piernas."
+            "De pie, una mancuerna en cada mano a los costados, con las correas puestas.",
+            "Brazos estirados y relajados; el agarre lo hace la correa.",
+            "Sube los hombros en línea recta hacia las orejas.",
+            "Pausa 1 segundo arriba apretando el trapecio.",
+            "Baja lento hasta sentir el estiramiento del cuello a los hombros.",
+            "Evita: girar los hombros en círculos o doblar los codos."
           ]
         },
         {
-          "id": "lun-fondos",
-          "nombre": "Fondos en paralelas",
-          "grupoMuscular": "pecho",
+          "id": "lun-fondos-maquina",
+          "nombre": "Fondos en máquina sentado",
+          "grupoMuscular": "tríceps",
           "series": 3,
-          "repeticiones": "5-8",
+          "repeticiones": "6-8",
           "pesoObjetivo": "",
           "descansoSegundos": 120,
-          "cue": "Tronco ligeramente inclinado para más pecho.",
-          "videoUrl": "",
-          "notas": "Con lastre si sobran reps, asistido si faltan. RIR 2.",
+          "cue": "Pecho alto y hombros abajo durante toda la serie.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+dips",
+          "notas": "RIR 1-2.",
           "ejecucion": [
-            "Sujétate en las paralelas con los brazos extendidos y los hombros lejos de las orejas.",
-            "Inclina el tronco un poco hacia adelante y cruza los pies detrás.",
-            "Baja flexionando los codos, que van hacia atrás, hasta que los brazos queden paralelos al suelo.",
-            "Empuja hasta extender los brazos, sin bloquear los codos de golpe.",
-            "Toma aire al bajar y suéltalo al subir.",
-            "Evita: bajar de más, encoger los hombros o balancearte."
+            "Ajusta el asiento para que los agarres queden a la altura del pecho bajo.",
+            "Siéntate con la espalda apoyada y agarra los mangos con las palmas enfrentadas.",
+            "Baja los hombros, lejos de las orejas, y saca el pecho.",
+            "Empuja hacia abajo hasta casi estirar los brazos, sin bloquear el codo.",
+            "Vuelve en 2 segundos hasta que los codos queden a unos 90°.",
+            "Evita: encoger los hombros o dejar que los codos se abran hacia afuera."
           ]
         }
       ]
     },
     {
       "id": "mar",
-      "nombre": "Martes — Pierna Fuerza",
-      "grupos": ["activación rodilla", "glúteo", "isquiosural", "cuádriceps", "gemelo", "tibial anterior"],
+      "nombre": "Martes — Cuádriceps y glúteo",
+      "grupos": [
+        "glúteo",
+        "cuádriceps",
+        "gemelo"
+      ],
       "ejercicios": [
         {
-          "id": "mar-bici",
-          "nombre": "Bicicleta suave",
-          "grupoMuscular": "activación rodilla",
+          "id": "mar-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
           "series": null,
-          "repeticiones": "4 min",
+          "repeticiones": "10 min",
           "pesoObjetivo": "",
           "descansoSegundos": null,
-          "cue": "Sillín alto, sin resistencia.",
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
           "videoUrl": "",
-          "notas": "Bloque de activación obligatorio (10 min). Solo es para entrar en calor. No es cardio.",
+          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
           "ejecucion": [
-            "Ajusta el sillín: con el pedal abajo, la pierna queda casi estirada.",
-            "Pon la resistencia al mínimo y pedalea a un ritmo cómodo y constante.",
-            "Espalda erguida y rodillas alineadas con los pies en todo el giro.",
-            "Respira normal: tienes que poder hablar sin esfuerzo.",
-            "Evita: subir la resistencia o pedalear de pie."
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
           ]
         },
         {
           "id": "mar-wall-sits",
-          "nombre": "Wall sits",
+          "nombre": "Wall sit de entrada",
           "grupoMuscular": "activación rodilla",
-          "series": 3,
+          "series": 1,
           "repeticiones": "30-45 s",
           "pesoObjetivo": "",
           "descansoSegundos": null,
           "cue": "Espalda plana contra la pared, muslos a 60º, no a 90º.",
           "videoUrl": "",
-          "notas": "Bloque de activación obligatorio. Isométrico.",
+          "notas": "Una sola serie para entrar en calor la rodilla antes de cargar. El bloque completo se hace en la noche.",
           "ejecucion": [
             "Apoya la espalda plana contra la pared y adelanta los pies unos dos pasos.",
             "Pies al ancho de la cadera, puntas hacia el frente.",
@@ -155,79 +225,37 @@
           ]
         },
         {
-          "id": "mar-step-downs",
-          "nombre": "Step downs",
-          "grupoMuscular": "activación rodilla",
-          "series": 3,
-          "repeticiones": "8-10 por pierna",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Bajar en 3 segundos, sin dejar que la rodilla se vaya hacia adentro.",
-          "videoUrl": "",
-          "notas": "Bloque de activación obligatorio. Escalón bajo. Es control excéntrico, no fuerza.",
-          "ejecucion": [
-            "Súbete con un pie a un escalón bajo; el otro pie queda en el aire, por delante.",
-            "Cadera nivelada y manos en la cintura o apoyadas en algo para el equilibrio.",
-            "Baja en 3 segundos flexionando la rodilla de apoyo hasta rozar el suelo con el talón libre.",
-            "La rodilla de apoyo apunta al segundo dedo del pie: no se va hacia adentro.",
-            "Sube extendiendo la pierna de apoyo, sin impulsarte con el pie libre.",
-            "Haz todas las repeticiones con una pierna y luego cambia.",
-            "Evita: dejar caer la cadera del lado libre o bajar rápido."
-          ]
-        },
-        {
-          "id": "mar-hip-thrust",
-          "nombre": "Hip thrust con barra",
+          "id": "mar-hip-thrust-maquina",
+          "nombre": "Hip thrust en máquina",
           "grupoMuscular": "glúteo",
-          "series": 3,
-          "repeticiones": "5-8",
-          "pesoObjetivo": "",
-          "descansoSegundos": 180,
-          "cue": "Empuje explosivo, 1 s de pausa arriba apretando glúteo, bajada en 2 s.",
-          "videoUrl": "",
-          "notas": "RIR 1-2 (muy pesado, con técnica impecable). Descanso del bloque: 2 a 3 minutos.",
-          "ejecucion": [
-            "Siéntate en el suelo con la parte baja de los omóplatos contra el borde de un banco.",
-            "Rueda la barra hasta el pliegue de la cadera, con una almohadilla encima.",
-            "Pies al ancho de la cadera; colócalos para que arriba las tibias queden verticales.",
-            "Mentón recogido y costillas abajo; aprieta el abdomen.",
-            "Empuja explosivo con los talones hasta dejar el tronco paralelo al suelo.",
-            "Aguanta 1 segundo arriba apretando el glúteo y baja en 2 segundos.",
-            "Evita: arquear la zona lumbar arriba, empujar con la punta de los pies o mirar al techo."
-          ]
-        },
-        {
-          "id": "mar-rdl",
-          "nombre": "Peso muerto rumano",
-          "grupoMuscular": "isquiosural",
-          "series": 3,
+          "series": 4,
           "repeticiones": "6-8",
           "pesoObjetivo": "",
           "descansoSegundos": 180,
-          "cue": "Tempo 3-0-1-0. Barra pegada al muslo, cadera atrás, rodilla casi fija.",
-          "videoUrl": "",
-          "notas": "Correas de levantamiento obligatorias: dejar que la correa haga el trabajo. RIR 1-2. Con barra o mancuernas. Descanso del bloque: 2 a 3 minutos.",
+          "cue": "Barbilla al pecho y costillas abajo: la cadera sube, la lumbar no se arquea.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+thrust",
+          "notas": "Pesado. Pausa de 1 s arriba apretando glúteo. RIR 1.",
           "ejecucion": [
-            "De pie con la barra a la altura de la cadera, pies al ancho de la cadera y correas puestas.",
-            "Rodillas algo flexionadas y fijas durante todo el movimiento.",
-            "Lleva la cadera atrás y deja que la barra baje pegada a los muslos en 3 segundos.",
-            "Baja hasta sentir tensión en la parte de atrás del muslo, sin redondear la espalda.",
-            "Sube empujando la cadera hacia adelante hasta quedar erguido, apretando el glúteo.",
-            "Toma aire arriba, aguántalo al bajar y suéltalo al terminar la subida.",
-            "Evita: flexionar más las rodillas al bajar, separar la barra del cuerpo o redondear la espalda."
+            "Ajusta la almohadilla para que quede sobre la cadera, no sobre el abdomen.",
+            "Espalda alta apoyada, pies al ancho de la cadera y espinillas verticales arriba.",
+            "Mira hacia adelante, con la barbilla metida.",
+            "Empuja con los talones y sube la cadera hasta quedar en línea con el tronco.",
+            "Aprieta el glúteo 1 segundo arriba.",
+            "Baja en 2 segundos sin apoyar del todo el peso.",
+            "Evita: arquear la lumbar arriba o empujar con la punta del pie."
           ]
         },
         {
           "id": "mar-prensa-unilateral",
-          "nombre": "Prensa de piernas unilateral",
+          "nombre": "Prensa unilateral",
           "grupoMuscular": "cuádriceps",
           "series": 3,
-          "repeticiones": "8 por pierna",
+          "repeticiones": "8-10 por pierna",
           "pesoObjetivo": "",
-          "descansoSegundos": 180,
+          "descansoSegundos": 150,
           "cue": "Pie en la zona medio-alta de la plataforma. Bajar solo hasta 90º de flexión de rodilla.",
-          "videoUrl": "",
-          "notas": "La posición medio-alta transfiere más carga a glúteo e isquio. Tope de 90º de flexión de rodilla. RIR 2. Descanso del bloque: 2 a 3 minutos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+single+leg+press",
+          "notas": "Prensa inclinada de 45°. Tope de 90° de flexión de rodilla. RIR 1-2.",
           "ejecucion": [
             "Siéntate con la espalda y la cadera bien apoyadas en el respaldo.",
             "Coloca un pie en la zona medio-alta de la plataforma, alineado con la cadera; el otro fuera.",
@@ -239,36 +267,57 @@
           ]
         },
         {
-          "id": "mar-curl-femoral",
-          "nombre": "Curl femoral",
-          "grupoMuscular": "isquiosural",
+          "id": "mar-extension-cuadriceps",
+          "nombre": "Extensión de cuádriceps (rango limitado)",
+          "grupoMuscular": "cuádriceps",
           "series": 3,
-          "repeticiones": "8-10",
+          "repeticiones": "10-12",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "",
-          "videoUrl": "",
-          "notas": "Sentado o tumbado. RIR 1: aquí se puede acercar al fallo sin riesgo articular. Descanso del bloque: 2 a 3 minutos.",
+          "descansoSegundos": 90,
+          "cue": "Punta del pie hacia ti y tensión constante en el rango medio.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+leg+extension",
+          "notas": "Rango limitado obligatorio: usa el tope y evita los últimos 20° de extensión. RIR 1-2.",
           "ejecucion": [
-            "Ajusta la máquina: rodilla alineada con el eje y rodillo justo por encima del talón.",
-            "Sentado, fija el muslo con la almohadilla; tumbado, cadera pegada al banco.",
-            "Flexiona las rodillas llevando los talones hacia los glúteos.",
-            "Aprieta un instante en el punto de mayor flexión.",
-            "Vuelve en 2–3 segundos hasta casi estirar las piernas.",
-            "Evita: levantar la cadera, dar tirones o soltar el peso de golpe."
+            "Ajusta el respaldo para que la rodilla quede alineada con el eje de la máquina.",
+            "Rodillo sobre el tobillo, espalda apoyada y manos en los agarres.",
+            "Empieza con la rodilla flexionada a 90°.",
+            "Extiende la pierna sin estirarla del todo: detente unos 20° antes.",
+            "Vuelve controlado sin pasar de 90° y sin soltar la tensión.",
+            "Movimiento continuo en el rango intermedio.",
+            "Evita: dar patadas, bloquear la rodilla arriba o levantar la cadera del asiento."
+          ]
+        },
+        {
+          "id": "mar-abductores",
+          "nombre": "Máquina de abductores",
+          "grupoMuscular": "glúteo",
+          "series": 3,
+          "repeticiones": "12-15",
+          "pesoObjetivo": "",
+          "descansoSegundos": 90,
+          "cue": "Inclina el torso un poco hacia adelante para sentir más el glúteo.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+abduction+machine",
+          "notas": "Última serie a RIR 0: es una máquina segura.",
+          "ejecucion": [
+            "Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas.",
+            "Ajusta la apertura inicial para que las piernas queden casi juntas.",
+            "Separa las piernas empujando con la parte externa de las rodillas.",
+            "Aguanta 2 segundos en la máxima apertura.",
+            "Vuelve lento, sin dejar que las placas choquen.",
+            "Evita: impulsarte con el torso o despegar la espalda del respaldo."
           ]
         },
         {
           "id": "mar-gemelos",
-          "nombre": "Elevación de talones",
+          "nombre": "Elevación de talones en la prensa",
           "grupoMuscular": "gemelo",
           "series": 3,
           "repeticiones": "8-10",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Pausa de 2 segundos en el máximo estiramiento abajo.",
-          "videoUrl": "",
-          "notas": "Pesadas. Máquina de pie o prensa. Superserie con tibialis raises (antagonistas).",
+          "descansoSegundos": 60,
+          "cue": "Pausa de 2 s abajo, en el estiramiento, para quitar el rebote.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+calf+raise",
+          "notas": "En la prensa de 45° con la rodilla estirada: así trabaja el gemelo que se ve. RIR 1.",
           "ejecucion": [
             "Apoya la parte delantera de los pies en el borde de la plataforma, talones en el aire.",
             "Rodillas estiradas sin bloquearlas y cuerpo erguido.",
@@ -278,112 +327,117 @@
             "Enlaza sin descanso con tibialis raises (superserie).",
             "Evita: rebotar abajo o flexionar las rodillas para ayudarte."
           ]
-        },
-        {
-          "id": "mar-tibialis",
-          "nombre": "Tibialis raises",
-          "grupoMuscular": "tibial anterior",
-          "series": 3,
-          "repeticiones": "20-25",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Talones fijos contra la pared, subir puntas y bajar en 2-3 s.",
-          "videoUrl": "",
-          "notas": "Sin carga las primeras semanas. Para progresar, acercar los pies a la pared. Superserie con gemelos (antagonistas). Único elemento conservado del protocolo ATG.",
-          "ejecucion": [
-            "Apoya espalda y glúteos contra la pared, con los pies un poco adelantados.",
-            "Piernas estiradas y talones fijos en el suelo.",
-            "Sube las puntas de los pies lo más alto que puedas.",
-            "Baja en 2–3 segundos, sin llegar a apoyar las puntas del todo.",
-            "Enlaza sin descanso con la elevación de talones (superserie).",
-            "Evita: doblar las rodillas o despegar la espalda de la pared."
-          ]
         }
       ]
     },
     {
       "id": "mie",
-      "nombre": "Miércoles — Descanso activo",
-      "grupos": ["cardiovascular", "activación rodilla", "tibial anterior"],
+      "nombre": "Miércoles — Glúteo e isquios",
+      "grupos": [
+        "glúteo",
+        "isquiosural"
+      ],
       "ejercicios": [
         {
-          "id": "mie-caminata",
-          "nombre": "Caminata",
+          "id": "mie-caminadora",
+          "nombre": "Caminadora inclinada",
           "grupoMuscular": "cardiovascular",
           "series": null,
-          "repeticiones": "30-40 min",
+          "repeticiones": "10 min",
           "pesoObjetivo": "",
           "descansoSegundos": null,
-          "cue": "Zona 2: se puede hablar, pero incómodo.",
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
           "videoUrl": "",
-          "notas": "Es el pilar cardiovascular, no relleno.",
+          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
           "ejecucion": [
-            "Empieza con 5 minutos a ritmo suave.",
-            "Sube a un ritmo en el que puedas hablar, pero no cómodamente (zona 2).",
-            "Postura erguida, mirada al frente y brazos con movimiento natural.",
-            "Pasos cortos: apoya primero el talón y rueda hasta la punta.",
-            "Si puedes cantar, acelera; si no puedes hablar, baja el ritmo.",
-            "Evita: trotar o correr."
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
           ]
         },
         {
-          "id": "mie-wall-sits",
-          "nombre": "Wall sits",
-          "grupoMuscular": "activación rodilla",
-          "series": 3,
-          "repeticiones": "30-45 s",
+          "id": "mie-rdl-mancuernas",
+          "nombre": "Peso muerto rumano con mancuernas",
+          "grupoMuscular": "isquiosural",
+          "series": 4,
+          "repeticiones": "6-8",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Muslos a 60º, espalda plana contra la pared.",
-          "videoUrl": "",
-          "notas": "Mismo protocolo que en la activación de los días de pierna.",
+          "descansoSegundos": 180,
+          "cue": "Empuja la cadera hacia la pared de atrás; las mancuernas bajan pegadas a las piernas.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+dumbbell+romanian+deadlift",
+          "notas": "Correas obligatorias. Tempo 3-1-1-0: baja en 3 s y pausa 1 s abajo. RIR 1.",
           "ejecucion": [
-            "Apoya la espalda plana contra la pared y adelanta los pies unos dos pasos.",
-            "Pies al ancho de la cadera, puntas hacia el frente.",
-            "Desliza la espalda hacia abajo hasta que los muslos queden a unos 60°, sin llegar a 90°.",
-            "Rodillas sobre los tobillos, sin pasar la punta de los pies.",
-            "Aguanta el tiempo indicado respirando normal, sin contener el aire.",
-            "Evita: juntar las rodillas hacia adentro o apoyar las manos en los muslos."
+            "De pie, una mancuerna en cada mano frente a los muslos, con las correas puestas.",
+            "Pies al ancho de la cadera y rodillas algo flexionadas y fijas.",
+            "Lleva la cadera atrás y deja bajar las mancuernas pegadas a las piernas en 3 segundos.",
+            "Baja hasta sentir tensión fuerte en la parte de atrás del muslo, con la espalda neutra.",
+            "Pausa 1 segundo abajo.",
+            "Sube empujando la cadera hacia adelante y aprieta el glúteo arriba.",
+            "Evita: redondear la espalda, separar las mancuernas del cuerpo o doblar más las rodillas al bajar."
           ]
         },
         {
-          "id": "mie-step-downs",
-          "nombre": "Step downs",
-          "grupoMuscular": "activación rodilla",
-          "series": 3,
-          "repeticiones": "8-10 por pierna",
+          "id": "mie-curl-femoral-sentado",
+          "nombre": "Curl femoral sentado",
+          "grupoMuscular": "isquiosural",
+          "series": 4,
+          "repeticiones": "8-10",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Bajada de 3 segundos, sin valgo.",
-          "videoUrl": "",
-          "notas": "",
+          "descansoSegundos": 120,
+          "cue": "Inclina el torso hacia adelante: el isquio se estira más y trabaja más.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+seated+leg+curl",
+          "notas": "Última serie a RIR 0: es una máquina segura.",
           "ejecucion": [
-            "Súbete con un pie a un escalón bajo; el otro pie queda en el aire, por delante.",
-            "Cadera nivelada y manos en la cintura o apoyadas en algo para el equilibrio.",
-            "Baja en 3 segundos flexionando la rodilla de apoyo hasta rozar el suelo con el talón libre.",
-            "La rodilla de apoyo apunta al segundo dedo del pie: no se va hacia adentro.",
-            "Sube extendiendo la pierna de apoyo, sin impulsarte con el pie libre.",
-            "Haz todas las repeticiones con una pierna y luego cambia.",
-            "Evita: dejar caer la cadera del lado libre o bajar rápido."
+            "Ajusta el respaldo para que la rodilla quede alineada con el eje de la máquina.",
+            "Rodillo bajo los tobillos y almohadilla firme sobre los muslos.",
+            "Agárrate de los mangos e inclina el torso un poco hacia adelante.",
+            "Flexiona las rodillas llevando los talones hacia abajo y atrás, con la punta del pie hacia ti.",
+            "Aprieta 1 segundo al final.",
+            "Vuelve en 2-3 segundos hasta estirar casi del todo.",
+            "Evita: despegar la cadera del asiento o soltar el peso de golpe."
           ]
         },
         {
-          "id": "mie-tibialis",
-          "nombre": "Tibialis raises",
-          "grupoMuscular": "tibial anterior",
+          "id": "mie-hiperextension",
+          "nombre": "Hiperextensión a 45° para glúteo",
+          "grupoMuscular": "glúteo",
           "series": 3,
-          "repeticiones": "20-25",
+          "repeticiones": "10-12",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Talones fijos contra la pared, subir puntas y bajar en 2-3 s.",
-          "videoUrl": "",
-          "notas": "Sin carga las primeras semanas.",
+          "descansoSegundos": 90,
+          "cue": "Espalda alta un poco redondeada y pies hacia afuera: el que sube es el glúteo, no la lumbar.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+45+degree+hyperextension+glutes",
+          "notas": "RIR 1. Si se vuelve fácil, abraza un disco contra el pecho.",
           "ejecucion": [
-            "Apoya espalda y glúteos contra la pared, con los pies un poco adelantados.",
-            "Piernas estiradas y talones fijos en el suelo.",
-            "Sube las puntas de los pies lo más alto que puedas.",
-            "Baja en 2–3 segundos, sin llegar a apoyar las puntas del todo.",
-            "Evita: doblar las rodillas o despegar la espalda de la pared."
+            "Ajusta la almohadilla para que quede justo bajo la cadera, no en el abdomen.",
+            "Pies apoyados y girados un poco hacia afuera.",
+            "Brazos cruzados sobre el pecho y mirada hacia el suelo.",
+            "Baja doblándote por la cadera hasta sentir estiramiento en el glúteo.",
+            "Sube apretando el glúteo hasta que el cuerpo quede en línea recta.",
+            "Evita: subir más allá de la línea recta y arquear la lumbar."
+          ]
+        },
+        {
+          "id": "mie-patada-gluteo",
+          "nombre": "Patada de glúteo en máquina",
+          "grupoMuscular": "glúteo",
+          "series": 3,
+          "repeticiones": "12-15 por pierna",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
+          "cue": "El movimiento termina en la cadera: si la espalda se arquea, fuiste demasiado lejos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+glute+kickback",
+          "notas": "Última serie a RIR 0: es una máquina segura.",
+          "ejecucion": [
+            "Ajusta la máquina y apoya el pecho o los antebrazos según el modelo.",
+            "Coloca el pie de trabajo en la plataforma o el rodillo, con la rodilla flexionada.",
+            "Abdomen firme y espalda neutra.",
+            "Empuja hacia atrás y arriba con el talón, apretando el glúteo.",
+            "Pausa 1 segundo arriba.",
+            "Vuelve controlado. Haz todas las repeticiones y cambia de pierna.",
+            "Evita: arquear la lumbar o girar la cadera para llegar más alto."
           ]
         }
       ]
@@ -391,8 +445,33 @@
     {
       "id": "jue",
       "nombre": "Jueves — Torso Hipertrofia",
-      "grupos": ["pecho", "espalda", "hombro", "trapecio", "tríceps", "bíceps"],
+      "grupos": [
+        "pecho",
+        "espalda",
+        "hombro",
+        "trapecio",
+        "brazos"
+      ],
       "ejercicios": [
+        {
+          "id": "jue-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+          ]
+        },
         {
           "id": "jue-press-inclinado",
           "nombre": "Press inclinado con mancuernas",
@@ -402,7 +481,7 @@
           "pesoObjetivo": "",
           "descansoSegundos": 90,
           "cue": "Banco a 30º. Estirar bien abajo sin perder tensión.",
-          "videoUrl": "",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+incline+dumbbell+press",
           "notas": "RIR 1-2.",
           "ejecucion": [
             "Ajusta el banco a unos 30° y siéntate con las mancuernas apoyadas en los muslos.",
@@ -416,44 +495,43 @@
         },
         {
           "id": "jue-jalon",
-          "nombre": "Jalón al pecho",
+          "nombre": "Jalón al pecho con agarre neutro",
           "grupoMuscular": "espalda",
           "series": 4,
           "repeticiones": "8-10",
           "pesoObjetivo": "",
           "descansoSegundos": 90,
-          "cue": "Llevar el codo hacia abajo y atrás, no tirar con la mano.",
-          "videoUrl": "",
-          "notas": "Correas. RIR 1-2.",
+          "cue": "Saca el pecho hacia el mango y lleva los codos hacia los bolsillos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+lat+pulldown",
+          "notas": "Mango en V o paralelo, palmas enfrentadas. Correas. RIR 1-2.",
           "ejecucion": [
             "Ajusta el rodillo para que sujete bien los muslos.",
-            "Pon las correas y agarra la barra algo más ancho que los hombros.",
-            "Inclina el torso un poco hacia atrás, con el pecho alto.",
-            "Tira llevando los codos hacia abajo y atrás hasta que la barra llegue a la parte alta del pecho.",
-            "Aprieta la espalda un instante abajo.",
-            "Sube controlado hasta estirar los brazos y sentir el estiramiento en la espalda.",
-            "Evita: echarte atrás para mover el peso, bajar la barra detrás de la nuca o tirar solo con los brazos."
+            "Pon las correas y agarra el mango en V con las palmas enfrentadas.",
+            "Siéntate con el pecho alto y el torso apenas inclinado hacia atrás.",
+            "Tira llevando los codos hacia abajo y atrás, hacia los bolsillos.",
+            "Lleva el mango hasta la parte alta del pecho y aprieta la espalda 1 s.",
+            "Sube en 2 segundos hasta estirar los brazos y sentir el dorsal.",
+            "Evita: echarte muy atrás o tirar con los brazos en vez de con la espalda."
           ]
         },
         {
           "id": "jue-aperturas",
-          "nombre": "Aperturas en polea",
+          "nombre": "Aperturas en pec deck",
           "grupoMuscular": "pecho",
           "series": 3,
           "repeticiones": "10-12",
           "pesoObjetivo": "",
           "descansoSegundos": 90,
-          "cue": "Codos ligeramente flexionados y fijos. Apretar 1 s en el cierre.",
-          "videoUrl": "",
-          "notas": "RIR 1-2.",
+          "cue": "Junta los bíceps, no las manos, como si abrazaras un árbol.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+pec+deck+fly",
+          "notas": "Si el pec deck está ocupado, hazlas en el cruce de poleas. RIR 1.",
           "ejecucion": [
-            "Poleas a la altura de los hombros o un poco más arriba; un agarre en cada mano.",
-            "Da un paso adelante, un pie delante del otro y el torso algo inclinado.",
-            "Brazos abiertos con los codos un poco flexionados: esa flexión no cambia.",
-            "Junta las manos delante del pecho en un arco amplio, como si abrazaras un árbol.",
-            "Aprieta el pecho 1 segundo al cerrar.",
-            "Abre lento hasta sentir el estiramiento, sin llevar los codos detrás del cuerpo.",
-            "Evita: doblar los codos como en un press o balancear el cuerpo."
+            "Ajusta el asiento para que los mangos queden a la altura del pecho.",
+            "Espalda apoyada, pecho alto y hombros atrás.",
+            "Codos apenas flexionados y fijos.",
+            "Cierra los brazos frente al pecho apretando 1 segundo.",
+            "Abre en 2 segundos hasta sentir el estiramiento del pecho.",
+            "Evita: despegar la espalda del respaldo o adelantar los hombros."
           ]
         },
         {
@@ -464,8 +542,8 @@
           "repeticiones": "12-15",
           "pesoObjetivo": "",
           "descansoSegundos": 90,
-          "cue": "Peso ligero, sin balanceo.",
-          "videoUrl": "",
+          "cue": "Lleva las mancuernas hacia afuera, guiando con los codos, no hacia arriba.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+lateral+raise",
           "notas": "El hombro redondo es lo que más ensancha bajo la ropa. RIR 1.",
           "ejecucion": [
             "De pie, una mancuerna en cada mano a los costados y rodillas sueltas.",
@@ -477,23 +555,23 @@
           ]
         },
         {
-          "id": "jue-encogimientos",
-          "nombre": "Encogimientos",
+          "id": "jue-encogimientos-mancuernas",
+          "nombre": "Encogimientos con mancuernas",
           "grupoMuscular": "trapecio",
           "series": 4,
           "repeticiones": "10-12",
           "pesoObjetivo": "",
           "descansoSegundos": 90,
-          "cue": "",
-          "videoUrl": "",
-          "notas": "Zona prioritaria. Multipower o polea para no cargar el agarre. RIR 1-2.",
+          "cue": "Sube recto hacia las orejas y pausa 1 s arriba.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+dumbbell+shrug",
+          "notas": "Zona prioritaria. Correas obligatorias. RIR 1-2.",
           "ejecucion": [
-            "En multipower, barra a la altura de los muslos; en polea, un agarre a cada lado del cuerpo.",
-            "Párate erguido con los brazos estirados y sueltos.",
-            "Sube los hombros hacia las orejas en línea recta, sin flexionar los codos.",
-            "Aprieta un instante arriba.",
-            "Baja lento hasta sentir el estiramiento completo.",
-            "Evita: rotar los hombros, adelantar la cabeza o flexionar los codos."
+            "De pie, una mancuerna en cada mano a los costados, con las correas puestas.",
+            "Brazos estirados y relajados; el agarre lo hace la correa.",
+            "Sube los hombros en línea recta hacia las orejas.",
+            "Pausa 1 segundo arriba apretando el trapecio.",
+            "Baja lento hasta sentir el estiramiento del cuello a los hombros.",
+            "Evita: girar los hombros en círculos o doblar los codos."
           ]
         },
         {
@@ -503,10 +581,10 @@
           "series": 3,
           "repeticiones": "10-12",
           "pesoObjetivo": "",
-          "descansoSegundos": 90,
-          "cue": "",
-          "videoUrl": "",
-          "notas": "Con cuerda. El tríceps es dos tercios del brazo: pesa más que el bíceps para el objetivo estético. RIR 1.",
+          "descansoSegundos": 15,
+          "cue": "Separa los extremos de la cuerda al final y aprieta 1 s.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+rope+triceps+pushdown",
+          "notas": "Superserie con el curl martillo en la misma polea: solo 15 s para cambiar la polea abajo. RIR 1.",
           "ejecucion": [
             "Polea alta con cuerda; agárrala con las palmas enfrentadas.",
             "De pie cerca de la polea, torso apenas inclinado y codos pegados a los costados.",
@@ -518,23 +596,24 @@
           ]
         },
         {
-          "id": "jue-curl-martillo",
-          "nombre": "Curl martillo ligero",
+          "id": "jue-curl-martillo-polea",
+          "nombre": "Curl martillo en polea con cuerda",
           "grupoMuscular": "bíceps",
           "series": 3,
           "repeticiones": "12-15",
           "pesoObjetivo": "",
           "descansoSegundos": 90,
-          "cue": "Agarre neutro, peso ligero.",
-          "videoUrl": "",
-          "notas": "Condicional: hacerlo solo si te sientes bien ese día; si no, se salta. RIR 2.",
+          "cue": "Codos pegados al cuerpo: solo se mueve el antebrazo.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+rope+hammer+curl",
+          "notas": "Segundo ejercicio de la superserie: al terminar, descansas. Opcional: si ese día no te sientes bien, se salta. RIR 1-2.",
           "ejecucion": [
-            "De pie, una mancuerna en cada mano con las palmas mirando hacia el cuerpo.",
+            "Baja la polea al punto más bajo y pon la cuerda.",
+            "Agárrala con las palmas enfrentadas y da un paso atrás.",
             "Codos pegados a los costados y hombros atrás.",
-            "Sube flexionando los codos sin girar las muñecas, hasta que el antebrazo quede casi vertical.",
+            "Sube flexionando los codos hasta que las manos lleguen cerca de los hombros.",
+            "Aprieta 1 segundo arriba.",
             "Baja en 2 segundos hasta estirar los brazos.",
-            "Puedes alternar brazos o subir los dos a la vez.",
-            "Evita: balancear el cuerpo o adelantar los codos."
+            "Evita: adelantar los codos o balancear el cuerpo."
           ]
         }
       ]
@@ -542,38 +621,42 @@
     {
       "id": "vie",
       "nombre": "Viernes — Pierna Hipertrofia",
-      "grupos": ["activación rodilla", "glúteo", "cuádriceps", "gemelo", "tibial anterior"],
+      "grupos": [
+        "glúteo",
+        "cuádriceps",
+        "gemelo"
+      ],
       "ejercicios": [
         {
-          "id": "vie-bici",
-          "nombre": "Bicicleta suave",
-          "grupoMuscular": "activación rodilla",
+          "id": "vie-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
           "series": null,
-          "repeticiones": "4 min",
+          "repeticiones": "10 min",
           "pesoObjetivo": "",
           "descansoSegundos": null,
-          "cue": "Sillín alto, sin resistencia.",
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
           "videoUrl": "",
-          "notas": "Bloque de activación obligatorio (10 min).",
+          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
           "ejecucion": [
-            "Ajusta el sillín: con el pedal abajo, la pierna queda casi estirada.",
-            "Pon la resistencia al mínimo y pedalea a un ritmo cómodo y constante.",
-            "Espalda erguida y rodillas alineadas con los pies en todo el giro.",
-            "Respira normal: tienes que poder hablar sin esfuerzo.",
-            "Evita: subir la resistencia o pedalear de pie."
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
           ]
         },
         {
           "id": "vie-wall-sits",
-          "nombre": "Wall sits",
+          "nombre": "Wall sit de entrada",
           "grupoMuscular": "activación rodilla",
-          "series": 3,
+          "series": 1,
           "repeticiones": "30-45 s",
           "pesoObjetivo": "",
           "descansoSegundos": null,
           "cue": "Espalda plana contra la pared, muslos a 60º, no a 90º.",
           "videoUrl": "",
-          "notas": "Bloque de activación obligatorio.",
+          "notas": "Una sola serie para entrar en calor la rodilla antes de cargar. El bloque completo se hace en la noche.",
           "ejecucion": [
             "Apoya la espalda plana contra la pared y adelanta los pies unos dos pasos.",
             "Pies al ancho de la cadera, puntas hacia el frente.",
@@ -584,63 +667,41 @@
           ]
         },
         {
-          "id": "vie-step-downs",
-          "nombre": "Step downs",
-          "grupoMuscular": "activación rodilla",
-          "series": 3,
-          "repeticiones": "8-10 por pierna",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Bajar en 3 segundos, sin dejar que la rodilla se vaya hacia adentro.",
-          "videoUrl": "",
-          "notas": "Bloque de activación obligatorio. Escalón bajo.",
-          "ejecucion": [
-            "Súbete con un pie a un escalón bajo; el otro pie queda en el aire, por delante.",
-            "Cadera nivelada y manos en la cintura o apoyadas en algo para el equilibrio.",
-            "Baja en 3 segundos flexionando la rodilla de apoyo hasta rozar el suelo con el talón libre.",
-            "La rodilla de apoyo apunta al segundo dedo del pie: no se va hacia adentro.",
-            "Sube extendiendo la pierna de apoyo, sin impulsarte con el pie libre.",
-            "Haz todas las repeticiones con una pierna y luego cambia.",
-            "Evita: dejar caer la cadera del lado libre o bajar rápido."
-          ]
-        },
-        {
-          "id": "vie-hip-thrust",
-          "nombre": "Hip thrust o KAS glute bridge",
+          "id": "vie-hip-thrust-maquina",
+          "nombre": "Hip thrust en máquina",
           "grupoMuscular": "glúteo",
           "series": 4,
           "repeticiones": "10-12",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Movimiento constante, manteniendo la tensión en el glúteo.",
-          "videoUrl": "",
-          "notas": "RIR 1-2. Menos explosivo que el martes, más continuo. Descanso del bloque: 90 segundos a 2 minutos.",
+          "descansoSegundos": 120,
+          "cue": "Movimiento continuo: no descanses abajo ni arriba.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+thrust",
+          "notas": "Más repeticiones y más continuo que el martes. RIR 1.",
           "ejecucion": [
-            "Siéntate en el suelo con la parte baja de los omóplatos contra el borde de un banco.",
-            "Rueda la barra hasta el pliegue de la cadera, con una almohadilla encima.",
-            "Pies al ancho de la cadera; colócalos para que arriba las tibias queden verticales.",
-            "Mentón recogido y costillas abajo; aprieta el abdomen.",
-            "Sube empujando con los talones hasta dejar el tronco paralelo al suelo.",
-            "Baja sin apoyar la barra y vuelve a subir de forma continua, sin perder tensión en el glúteo.",
-            "En el KAS glute bridge el recorrido es corto: la cadera baja solo un poco.",
-            "Evita: arquear la zona lumbar arriba, empujar con la punta de los pies o mirar al techo."
+            "Ajusta la almohadilla para que quede sobre la cadera, no sobre el abdomen.",
+            "Espalda alta apoyada, pies al ancho de la cadera y espinillas verticales arriba.",
+            "Mira hacia adelante, con la barbilla metida.",
+            "Empuja con los talones y sube la cadera hasta quedar en línea con el tronco.",
+            "Aprieta el glúteo 1 segundo arriba.",
+            "Baja en 2 segundos sin apoyar del todo el peso.",
+            "Evita: arquear la lumbar arriba o empujar con la punta del pie."
           ]
         },
         {
-          "id": "vie-bulgara",
-          "nombre": "Sentadilla búlgara en multipower",
-          "grupoMuscular": "cuádriceps",
+          "id": "vie-bulgara-mancuernas",
+          "nombre": "Sentadilla búlgara con mancuernas",
+          "grupoMuscular": "glúteo",
           "series": 3,
           "repeticiones": "10-12 por pierna",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Bajar solo hasta que el fémur esté paralelo al suelo (90º).",
-          "videoUrl": "",
-          "notas": "Barra sobre el trapecio: las manos no sujetan peso. Adelantar el pie de apoyo deja la tibia más vertical. RIR 1-2. Descanso del bloque: 90 segundos a 2 minutos.",
+          "descansoSegundos": 120,
+          "cue": "Inclina un poco el torso hacia adelante: más glúteo y menos rodilla.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+bulgarian+split+squat",
+          "notas": "Correas en las mancuernas. Empieza más liviano: exige más equilibrio. RIR 1-2.",
           "ejecucion": [
-            "Coloca un banco detrás de la multipower y apoya la barra sobre el trapecio, no sobre el cuello.",
-            "Apoya el empeine del pie de atrás en el banco; el pie de adelante, bien adelantado.",
-            "Con el torso erguido, quita los seguros de la barra.",
+            "Coloca un banco detrás de ti y apoya el empeine del pie de atrás.",
+            "Pie de adelante bien adelantado; una mancuerna en cada mano con las correas.",
+            "Torso apenas inclinado hacia adelante y mirada al frente.",
             "Baja en línea recta hasta que el muslo de adelante quede paralelo al suelo.",
             "La rodilla de adelante sigue la línea del pie; el peso va en la mitad del pie y el talón.",
             "Sube empujando con el pie de adelante. Haz todas las repeticiones y cambia de pierna.",
@@ -654,10 +715,10 @@
           "series": 3,
           "repeticiones": "12-15",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
+          "descansoSegundos": 90,
           "cue": "No estirar la pierna del todo ni flexionar más de 90º. Tensión constante en el rango intermedio.",
-          "videoUrl": "",
-          "notas": "Rango limitado obligatorio: evitar los últimos 20º de extensión. Descanso del bloque: 90 segundos a 2 minutos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+leg+extension",
+          "notas": "Rango limitado obligatorio: usa el tope y evita los últimos 20° de extensión. RIR 1-2.",
           "ejecucion": [
             "Ajusta el respaldo para que la rodilla quede alineada con el eje de la máquina.",
             "Rodillo sobre el tobillo, espalda apoyada y manos en los agarres.",
@@ -675,10 +736,10 @@
           "series": 3,
           "repeticiones": "15",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
+          "descansoSegundos": 90,
           "cue": "Aguantar 2 segundos en la máxima apertura.",
-          "videoUrl": "",
-          "notas": "Sentado, separando piernas. Trabaja el glúteo medio, que ayuda a que la rodilla no se vaya hacia adentro. Descanso del bloque: 90 segundos a 2 minutos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+abduction+machine",
+          "notas": "Última serie a RIR 0: es una máquina segura.",
           "ejecucion": [
             "Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas.",
             "Ajusta la apertura inicial para que las piernas queden casi juntas.",
@@ -689,44 +750,23 @@
           ]
         },
         {
-          "id": "vie-gemelos",
-          "nombre": "Elevación de talones",
+          "id": "vie-gemelos-sentado",
+          "nombre": "Elevación de talones sentado",
           "grupoMuscular": "gemelo",
           "series": 3,
           "repeticiones": "12-15",
           "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Rango completo, pausa abajo.",
-          "videoUrl": "",
-          "notas": "Superserie con tibialis raises (antagonistas).",
+          "descansoSegundos": 60,
+          "cue": "Pausa de 2 s abajo y sube hasta la punta de los dedos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+seated+calf+raise",
+          "notas": "Máquina sentado: trabaja el sóleo, la parte profunda de la pantorrilla. RIR 1.",
           "ejecucion": [
-            "Apoya la parte delantera de los pies en el borde de la plataforma, talones en el aire.",
-            "Rodillas estiradas sin bloquearlas y cuerpo erguido.",
-            "Baja los talones lo más posible y aguanta un instante abajo.",
-            "Sube hasta quedar en la punta de los pies, lo más alto posible.",
-            "Baja lento, en unos 2 segundos.",
-            "Enlaza sin descanso con tibialis raises (superserie).",
-            "Evita: rebotar abajo o flexionar las rodillas para ayudarte."
-          ]
-        },
-        {
-          "id": "vie-tibialis",
-          "nombre": "Tibialis raises",
-          "grupoMuscular": "tibial anterior",
-          "series": 3,
-          "repeticiones": "20-25",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Talones fijos contra la pared, subir puntas y bajar en 2-3 s.",
-          "videoUrl": "",
-          "notas": "Sin carga las primeras semanas. Superserie con gemelos (antagonistas).",
-          "ejecucion": [
-            "Apoya espalda y glúteos contra la pared, con los pies un poco adelantados.",
-            "Piernas estiradas y talones fijos en el suelo.",
-            "Sube las puntas de los pies lo más alto que puedas.",
-            "Baja en 2–3 segundos, sin llegar a apoyar las puntas del todo.",
-            "Enlaza sin descanso con la elevación de talones (superserie).",
-            "Evita: doblar las rodillas o despegar la espalda de la pared."
+            "Siéntate con la almohadilla firme sobre los muslos, cerca de las rodillas.",
+            "Apoya la parte delantera de los pies en el borde, talones en el aire.",
+            "Quita el seguro y baja los talones hasta el máximo estiramiento.",
+            "Pausa 2 segundos abajo.",
+            "Sube hasta quedar en la punta de los dedos y aprieta 1 segundo.",
+            "Evita: rebotar abajo o hacer medio recorrido."
           ]
         }
       ]
@@ -734,7 +774,9 @@
     {
       "id": "sab",
       "nombre": "Sábado — Cardio sin impacto",
-      "grupos": ["cardiovascular"],
+      "grupos": [
+        "cardiovascular"
+      ],
       "ejercicios": [
         {
           "id": "sab-caminata",
@@ -764,6 +806,77 @@
       "nombre": "Domingo — Descanso total",
       "grupos": [],
       "ejercicios": []
+    },
+    {
+      "id": "noche",
+      "nombre": "Noche — Terapia de rodilla",
+      "grupos": [
+        "activación rodilla",
+        "tibial anterior"
+      ],
+      "ejercicios": [
+        {
+          "id": "noche-wall-sits",
+          "nombre": "Wall sits",
+          "grupoMuscular": "activación rodilla",
+          "series": 3,
+          "repeticiones": "30-45 s",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
+          "cue": "Espalda plana contra la pared, muslos a 60º, no a 90º.",
+          "videoUrl": "",
+          "notas": "Isométrico. Usa el ángulo menos profundo.",
+          "ejecucion": [
+            "Apoya la espalda plana contra la pared y adelanta los pies unos dos pasos.",
+            "Pies al ancho de la cadera, puntas hacia el frente.",
+            "Desliza la espalda hacia abajo hasta que los muslos queden a unos 60°, sin llegar a 90°.",
+            "Rodillas sobre los tobillos, sin pasar la punta de los pies.",
+            "Aguanta el tiempo indicado respirando normal, sin contener el aire.",
+            "Evita: juntar las rodillas hacia adentro o apoyar las manos en los muslos."
+          ]
+        },
+        {
+          "id": "noche-step-downs",
+          "nombre": "Step downs",
+          "grupoMuscular": "activación rodilla",
+          "series": 3,
+          "repeticiones": "8-10 por pierna",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
+          "cue": "Bajar en 3 segundos, sin dejar que la rodilla se vaya hacia adentro.",
+          "videoUrl": "",
+          "notas": "Escalón bajo. Es control, no fuerza.",
+          "ejecucion": [
+            "Súbete con un pie a un escalón bajo; el otro pie queda en el aire, por delante.",
+            "Cadera nivelada y manos en la cintura o apoyadas en algo para el equilibrio.",
+            "Baja en 3 segundos flexionando la rodilla de apoyo hasta rozar el suelo con el talón libre.",
+            "La rodilla de apoyo apunta al segundo dedo del pie: no se va hacia adentro.",
+            "Sube extendiendo la pierna de apoyo, sin impulsarte con el pie libre.",
+            "Haz todas las repeticiones con una pierna y luego cambia.",
+            "Evita: dejar caer la cadera del lado libre o bajar rápido."
+          ]
+        },
+        {
+          "id": "noche-tibialis",
+          "nombre": "Tibialis raises",
+          "grupoMuscular": "tibial anterior",
+          "series": 3,
+          "repeticiones": "20-25",
+          "pesoObjetivo": "",
+          "descansoSegundos": 45,
+          "cue": "Talones fijos contra la pared, subir puntas y bajar en 2-3 s.",
+          "videoUrl": "",
+          "notas": "Sin carga. Para progresar, aleja los pies de la pared.",
+          "ejecucion": [
+            "Apoya espalda y glúteos contra la pared, con los pies un poco adelantados.",
+            "Piernas estiradas y talones fijos en el suelo.",
+            "Sube las puntas de los pies lo más alto que puedas.",
+            "Baja en 2–3 segundos, sin llegar a apoyar las puntas del todo.",
+            "Enlaza sin descanso con la elevación de talones (superserie).",
+            "Evita: doblar las rodillas o despegar la espalda de la pared."
+          ]
+        }
+      ]
     }
   ]
 }
