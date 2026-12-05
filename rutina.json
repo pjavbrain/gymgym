@@ -12,25 +12,6 @@
       ],
       "ejercicios": [
         {
-          "id": "lun-caminadora",
-          "nombre": "Caminadora inclinada",
-          "grupoMuscular": "cardiovascular",
-          "series": null,
-          "repeticiones": "10 min",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
-          "videoUrl": "",
-          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
-          "ejecucion": [
-            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
-            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
-            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
-            "Termina con 1 minuto plano y suave.",
-            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
-          ]
-        },
-        {
           "id": "lun-press-banca",
           "nombre": "Press banca con barra",
           "grupoMuscular": "pecho",
@@ -173,6 +154,25 @@
             "Vuelve en 2 segundos hasta que los codos queden a unos 90°.",
             "Evita: encoger los hombros o dejar que los codos se abran hacia afuera."
           ]
+        },
+        {
+          "id": "lun-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "El cardio del día, al terminar las pesas. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+          ]
         }
       ]
     },
@@ -186,22 +186,21 @@
       ],
       "ejercicios": [
         {
-          "id": "mar-caminadora",
-          "nombre": "Caminadora inclinada",
-          "grupoMuscular": "cardiovascular",
+          "id": "mar-calentamiento",
+          "nombre": "Caminadora suave de entrada",
+          "grupoMuscular": "calentamiento",
           "series": null,
-          "repeticiones": "10 min",
+          "repeticiones": "4 min",
           "pesoObjetivo": "",
           "descansoSegundos": null,
-          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "cue": "Plano y a paso cómodo: solo es para que la rodilla entre en calor.",
           "videoUrl": "",
-          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
+          "notas": "No es el cardio del día: ese va al final. Sin inclinación.",
           "ejecucion": [
-            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
-            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
-            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
-            "Termina con 1 minuto plano y suave.",
-            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+            "Sube a la caminadora sin inclinación.",
+            "Camina a paso normal y sube un poco el ritmo a partir del minuto 2.",
+            "Torso erguido y apoyo completo del pie.",
+            "Evita: inclinación o ritmo fuerte, que ahora solo buscas temperatura."
           ]
         },
         {
@@ -231,7 +230,7 @@
           "series": 4,
           "repeticiones": "6-8",
           "pesoObjetivo": "",
-          "descansoSegundos": 180,
+          "descansoSegundos": 150,
           "cue": "Barbilla al pecho y costillas abajo: la cadera sube, la lumbar no se arquea.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+thrust",
           "notas": "Pesado. Pausa de 1 s arriba apretando glúteo. RIR 1.",
@@ -294,7 +293,7 @@
           "series": 3,
           "repeticiones": "12-15",
           "pesoObjetivo": "",
-          "descansoSegundos": 90,
+          "descansoSegundos": 60,
           "cue": "Inclina el torso un poco hacia adelante para sentir más el glúteo.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+abduction+machine",
           "notas": "Última serie a RIR 0: es una máquina segura.",
@@ -327,19 +326,29 @@
             "Enlaza sin descanso con tibialis raises (superserie).",
             "Evita: rebotar abajo o flexionar las rodillas para ayudarte."
           ]
-        }
-      ]
-    },
-    {
-      "id": "mie",
-      "nombre": "Miércoles — Glúteo e isquios",
-      "grupos": [
-        "glúteo",
-        "isquiosural"
-      ],
-      "ejercicios": [
+        },
         {
-          "id": "mie-caminadora",
+          "id": "mar-plancha-lateral",
+          "nombre": "Plancha lateral",
+          "grupoMuscular": "core",
+          "series": 2,
+          "repeticiones": "30 s por lado",
+          "pesoObjetivo": "",
+          "descansoSegundos": 30,
+          "cue": "Cadera arriba y cuerpo en línea recta, de la cabeza a los pies.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+side+plank",
+          "notas": "En la colchoneta, al terminar las pesas. Es resistencia de la zona media para estar sentado y en moto.",
+          "ejecucion": [
+            "Acuéstate de lado sobre la colchoneta, con el codo justo debajo del hombro.",
+            "Piernas estiradas, un pie sobre el otro o uno delante del otro.",
+            "Sube la cadera hasta que el cuerpo quede en línea recta.",
+            "Aprieta glúteo y abdomen y aguanta respirando normal.",
+            "Cambia de lado y repite.",
+            "Evita: dejar caer la cadera o llevarla hacia atrás."
+          ]
+        },
+        {
+          "id": "mar-caminadora",
           "nombre": "Caminadora inclinada",
           "grupoMuscular": "cardiovascular",
           "series": null,
@@ -348,13 +357,43 @@
           "descansoSegundos": null,
           "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
           "videoUrl": "",
-          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
+          "notas": "El cardio del día, al terminar las pesas. Ritmo al que puedes hablar, pero incómodo.",
           "ejecucion": [
             "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
             "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
             "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
             "Termina con 1 minuto plano y suave.",
             "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mie",
+      "nombre": "Miércoles — Cadena posterior y espalda",
+      "grupos": [
+        "glúteo",
+        "isquiosural",
+        "espalda",
+        "core"
+      ],
+      "ejercicios": [
+        {
+          "id": "mie-calentamiento",
+          "nombre": "Caminadora suave de entrada",
+          "grupoMuscular": "calentamiento",
+          "series": null,
+          "repeticiones": "4 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Plano y a paso cómodo: solo es para que la rodilla entre en calor.",
+          "videoUrl": "",
+          "notas": "No es el cardio del día: ese va al final. Sin inclinación.",
+          "ejecucion": [
+            "Sube a la caminadora sin inclinación.",
+            "Camina a paso normal y sube un poco el ritmo a partir del minuto 2.",
+            "Torso erguido y apoyo completo del pie.",
+            "Evita: inclinación o ritmo fuerte, que ahora solo buscas temperatura."
           ]
         },
         {
@@ -364,7 +403,7 @@
           "series": 4,
           "repeticiones": "6-8",
           "pesoObjetivo": "",
-          "descansoSegundos": 180,
+          "descansoSegundos": 150,
           "cue": "Empuja la cadera hacia la pared de atrás; las mancuernas bajan pegadas a las piernas.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+dumbbell+romanian+deadlift",
           "notas": "Correas obligatorias. Tempo 3-1-1-0: baja en 3 s y pausa 1 s abajo. RIR 1.",
@@ -385,7 +424,7 @@
           "series": 4,
           "repeticiones": "8-10",
           "pesoObjetivo": "",
-          "descansoSegundos": 120,
+          "descansoSegundos": 90,
           "cue": "Inclina el torso hacia adelante: el isquio se estira más y trabaja más.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+seated+leg+curl",
           "notas": "Última serie a RIR 0: es una máquina segura.",
@@ -400,16 +439,37 @@
           ]
         },
         {
-          "id": "mie-hiperextension",
-          "nombre": "Hiperextensión a 45° para glúteo",
-          "grupoMuscular": "glúteo",
+          "id": "mie-remo-pecho-apoyado",
+          "nombre": "Remo en máquina con pecho apoyado",
+          "grupoMuscular": "espalda",
           "series": 3,
           "repeticiones": "10-12",
           "pesoObjetivo": "",
-          "descansoSegundos": 90,
+          "descansoSegundos": 75,
+          "cue": "Primero lleva las escápulas atrás y abajo, después tira con los codos.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+chest+supported+row",
+          "notas": "Correas. El pecho apoyado le quita toda la carga a la lumbar. Pausa de 1 s atrás. RIR 1.",
+          "ejecucion": [
+            "Ajusta el asiento para que los mangos queden a la altura del pecho.",
+            "Apoya el pecho en la almohadilla y ponte las correas.",
+            "Brazos estirados, hombros adelante sin encogerlos.",
+            "Junta las escápulas y llévalas hacia abajo; después tira llevando los codos atrás, pegados al cuerpo.",
+            "Pausa 1 segundo atrás, apretando la espalda.",
+            "Vuelve en 2 segundos hasta estirar los brazos.",
+            "Evita: despegar el pecho de la almohadilla o subir los hombros hacia las orejas."
+          ]
+        },
+        {
+          "id": "mie-hiperextension",
+          "nombre": "Hiperextensión a 45° para glúteo",
+          "grupoMuscular": "glúteo",
+          "series": 4,
+          "repeticiones": "10-12",
+          "pesoObjetivo": "",
+          "descansoSegundos": 60,
           "cue": "Espalda alta un poco redondeada y pies hacia afuera: el que sube es el glúteo, no la lumbar.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+45+degree+hyperextension+glutes",
-          "notas": "RIR 1. Si se vuelve fácil, abraza un disco contra el pecho.",
+          "notas": "Espalda neutra y sin pasar de la línea del cuerpo arriba. RIR 1. Si se vuelve fácil, abraza un disco contra el pecho.",
           "ejecucion": [
             "Ajusta la almohadilla para que quede justo bajo la cadera, no en el abdomen.",
             "Pies apoyados y girados un poco hacia afuera.",
@@ -426,7 +486,7 @@
           "series": 3,
           "repeticiones": "12-15 por pierna",
           "pesoObjetivo": "",
-          "descansoSegundos": 60,
+          "descansoSegundos": 45,
           "cue": "El movimiento termina en la cadera: si la espalda se arquea, fuiste demasiado lejos.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+glute+kickback",
           "notas": "Última serie a RIR 0: es una máquina segura.",
@@ -438,6 +498,46 @@
             "Pausa 1 segundo arriba.",
             "Vuelve controlado. Haz todas las repeticiones y cambia de pierna.",
             "Evita: arquear la lumbar o girar la cadera para llegar más alto."
+          ]
+        },
+        {
+          "id": "mie-pallof",
+          "nombre": "Pallof press en polea",
+          "grupoMuscular": "core",
+          "series": 3,
+          "repeticiones": "10 por lado",
+          "pesoObjetivo": "",
+          "descansoSegundos": 30,
+          "cue": "La polea quiere girarte: tu trabajo es que no se mueva nada.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+pallof+press",
+          "notas": "Core antirrotación. Haz un lado y luego el otro, sin descanso entre lados.",
+          "ejecucion": [
+            "Pon la polea a la altura del pecho con un mango simple.",
+            "Párate de lado a la polea, a un paso largo, con el mango agarrado con las dos manos contra el pecho.",
+            "Pies al ancho de los hombros, rodillas apenas flexionadas, glúteo y abdomen apretados.",
+            "Empuja el mango al frente hasta estirar los brazos sin dejar que el torso gire.",
+            "Aguanta 2 segundos y vuelve al pecho.",
+            "Haz todas las repeticiones y cambia de lado.",
+            "Evita: girar el torso hacia la polea o arquear la lumbar."
+          ]
+        },
+        {
+          "id": "mie-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "El cardio del día, al terminar las pesas. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
           ]
         }
       ]
@@ -453,25 +553,6 @@
         "brazos"
       ],
       "ejercicios": [
-        {
-          "id": "jue-caminadora",
-          "nombre": "Caminadora inclinada",
-          "grupoMuscular": "cardiovascular",
-          "series": null,
-          "repeticiones": "10 min",
-          "pesoObjetivo": "",
-          "descansoSegundos": null,
-          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
-          "videoUrl": "",
-          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
-          "ejecucion": [
-            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
-            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
-            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
-            "Termina con 1 minuto plano y suave.",
-            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
-          ]
-        },
         {
           "id": "jue-press-inclinado",
           "nombre": "Press inclinado con mancuernas",
@@ -615,6 +696,25 @@
             "Baja en 2 segundos hasta estirar los brazos.",
             "Evita: adelantar los codos o balancear el cuerpo."
           ]
+        },
+        {
+          "id": "jue-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "El cardio del día, al terminar las pesas. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+          ]
         }
       ]
     },
@@ -628,22 +728,21 @@
       ],
       "ejercicios": [
         {
-          "id": "vie-caminadora",
-          "nombre": "Caminadora inclinada",
-          "grupoMuscular": "cardiovascular",
+          "id": "vie-calentamiento",
+          "nombre": "Caminadora suave de entrada",
+          "grupoMuscular": "calentamiento",
           "series": null,
-          "repeticiones": "10 min",
+          "repeticiones": "4 min",
           "pesoObjetivo": "",
           "descansoSegundos": null,
-          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "cue": "Plano y a paso cómodo: solo es para que la rodilla entre en calor.",
           "videoUrl": "",
-          "notas": "Es el cardio del día y el calentamiento a la vez. Ritmo al que puedes hablar, pero incómodo.",
+          "notas": "No es el cardio del día: ese va al final. Sin inclinación.",
           "ejecucion": [
-            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
-            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
-            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
-            "Termina con 1 minuto plano y suave.",
-            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
+            "Sube a la caminadora sin inclinación.",
+            "Camina a paso normal y sube un poco el ritmo a partir del minuto 2.",
+            "Torso erguido y apoyo completo del pie.",
+            "Evita: inclinación o ritmo fuerte, que ahora solo buscas temperatura."
           ]
         },
         {
@@ -736,7 +835,7 @@
           "series": 3,
           "repeticiones": "15",
           "pesoObjetivo": "",
-          "descansoSegundos": 90,
+          "descansoSegundos": 60,
           "cue": "Aguantar 2 segundos en la máxima apertura.",
           "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+hip+abduction+machine",
           "notas": "Última serie a RIR 0: es una máquina segura.",
@@ -767,6 +866,45 @@
             "Pausa 2 segundos abajo.",
             "Sube hasta quedar en la punta de los dedos y aprieta 1 segundo.",
             "Evita: rebotar abajo o hacer medio recorrido."
+          ]
+        },
+        {
+          "id": "vie-plancha-lateral",
+          "nombre": "Plancha lateral",
+          "grupoMuscular": "core",
+          "series": 2,
+          "repeticiones": "30 s por lado",
+          "pesoObjetivo": "",
+          "descansoSegundos": 30,
+          "cue": "Cadera arriba y cuerpo en línea recta, de la cabeza a los pies.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+side+plank",
+          "notas": "En la colchoneta, al terminar las pesas. Es resistencia de la zona media para estar sentado y en moto.",
+          "ejecucion": [
+            "Acuéstate de lado sobre la colchoneta, con el codo justo debajo del hombro.",
+            "Piernas estiradas, un pie sobre el otro o uno delante del otro.",
+            "Sube la cadera hasta que el cuerpo quede en línea recta.",
+            "Aprieta glúteo y abdomen y aguanta respirando normal.",
+            "Cambia de lado y repite.",
+            "Evita: dejar caer la cadera o llevarla hacia atrás."
+          ]
+        },
+        {
+          "id": "vie-caminadora",
+          "nombre": "Caminadora inclinada",
+          "grupoMuscular": "cardiovascular",
+          "series": null,
+          "repeticiones": "10 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Inclinación de 8 a 12 %, paso firme, sin agarrarte de las barras.",
+          "videoUrl": "",
+          "notas": "El cardio del día, al terminar las pesas. Ritmo al que puedes hablar, pero incómodo.",
+          "ejecucion": [
+            "Sube a la caminadora y empieza plano 1 minuto a paso normal.",
+            "Sube la inclinación a 8-12 % y ajusta la velocidad para caminar rápido sin correr.",
+            "Torso erguido, brazos sueltos al costado, apoyo completo del pie.",
+            "Termina con 1 minuto plano y suave.",
+            "Evita: agarrarte de las barras o del frente, que le quita todo el trabajo a las piernas."
           ]
         }
       ]
@@ -809,30 +947,73 @@
     },
     {
       "id": "noche",
-      "nombre": "Noche — Terapia de rodilla",
+      "nombre": "Noche — Terapia de rodilla (domingo a jueves)",
       "grupos": [
         "activación rodilla",
+        "glúteo medio",
         "tibial anterior"
       ],
       "ejercicios": [
         {
           "id": "noche-wall-sits",
-          "nombre": "Wall sits",
+          "nombre": "Wall sit con mini band",
           "grupoMuscular": "activación rodilla",
           "series": 3,
           "repeticiones": "30-45 s",
           "pesoObjetivo": "",
           "descansoSegundos": 60,
-          "cue": "Espalda plana contra la pared, muslos a 60º, no a 90º.",
+          "cue": "Mini band sobre las rodillas: empuja hacia afuera todo el tiempo. Muslos a 60°, no a 90°.",
           "videoUrl": "",
-          "notas": "Isométrico. Usa el ángulo menos profundo.",
+          "notas": "Isométrico. Usa el ángulo menos profundo. Pendiente de confirmar con tu fisio.",
           "ejecucion": [
+            "Pon la mini band justo encima de las rodillas.",
             "Apoya la espalda plana contra la pared y adelanta los pies unos dos pasos.",
             "Pies al ancho de la cadera, puntas hacia el frente.",
             "Desliza la espalda hacia abajo hasta que los muslos queden a unos 60°, sin llegar a 90°.",
             "Rodillas sobre los tobillos, sin pasar la punta de los pies.",
-            "Aguanta el tiempo indicado respirando normal, sin contener el aire.",
-            "Evita: juntar las rodillas hacia adentro o apoyar las manos en los muslos."
+            "Empuja las rodillas hacia afuera contra la banda mientras aguantas, respirando normal.",
+            "Evita: dejar que la banda junte las rodillas o apoyar las manos en los muslos."
+          ]
+        },
+        {
+          "id": "noche-tke",
+          "nombre": "Extensión terminal de rodilla (TKE)",
+          "grupoMuscular": "activación rodilla",
+          "series": 2,
+          "repeticiones": "15 por pierna",
+          "pesoObjetivo": "",
+          "descansoSegundos": 30,
+          "cue": "Estira la rodilla del todo apretando el muslo, sin bloquearla de golpe.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+terminal+knee+extension",
+          "notas": "Banda larga anclada a una puerta. Pendiente de confirmar con tu fisio.",
+          "ejecucion": [
+            "Ancla la banda larga a la parte baja de una puerta cerrada.",
+            "Pasa la banda por detrás de la rodilla y retrocede hasta que tense.",
+            "Rodilla un poco flexionada y talón apoyado.",
+            "Estira la rodilla del todo apretando el cuádriceps 2 segundos.",
+            "Vuelve despacio a la flexión inicial.",
+            "Haz todas las repeticiones y cambia de pierna.",
+            "Evita: girar la cadera o hacer el movimiento con impulso."
+          ]
+        },
+        {
+          "id": "noche-clamshell",
+          "nombre": "Clamshell con mini band",
+          "grupoMuscular": "glúteo medio",
+          "series": 2,
+          "repeticiones": "15 por lado",
+          "pesoObjetivo": "",
+          "descansoSegundos": 30,
+          "cue": "Abre la rodilla desde el glúteo sin que la cadera ruede hacia atrás.",
+          "videoUrl": "https://www.youtube.com/results?search_query=athlean-x+clamshell",
+          "notas": "En la colchoneta. Pendiente de confirmar con tu fisio.",
+          "ejecucion": [
+            "Acuéstate de lado con la mini band encima de las rodillas.",
+            "Caderas y rodillas flexionadas, pies juntos y en línea con la espalda.",
+            "Con los pies juntos, abre la rodilla de arriba lo más que puedas.",
+            "Pausa 1 segundo arriba y baja despacio.",
+            "Haz todas las repeticiones y cambia de lado.",
+            "Evita: rodar la cadera hacia atrás para abrir más."
           ]
         },
         {
@@ -872,8 +1053,26 @@
             "Piernas estiradas y talones fijos en el suelo.",
             "Sube las puntas de los pies lo más alto que puedas.",
             "Baja en 2–3 segundos, sin llegar a apoyar las puntas del todo.",
-            "Enlaza sin descanso con la elevación de talones (superserie).",
             "Evita: doblar las rodillas o despegar la espalda de la pared."
+          ]
+        },
+        {
+          "id": "noche-rodillo",
+          "nombre": "Rodillo en cuádriceps y lateral del muslo (opcional)",
+          "grupoMuscular": "movilidad",
+          "series": null,
+          "repeticiones": "1-2 min",
+          "pesoObjetivo": "",
+          "descansoSegundos": null,
+          "cue": "Lento y por zonas: donde duela un poco, quédate unos segundos.",
+          "videoUrl": "",
+          "notas": "Opcional. Nunca ruedes sobre la rótula. Pendiente de confirmar con tu fisio.",
+          "ejecucion": [
+            "Apóyate sobre el rodillo con el frente del muslo y los antebrazos en el suelo.",
+            "Rueda despacio desde arriba del muslo hasta un palmo antes de la rodilla.",
+            "Gira un poco hacia el lateral del muslo y repite.",
+            "Cambia de pierna.",
+            "Evita: rodar sobre la rótula o hacerlo rápido."
           ]
         }
       ]

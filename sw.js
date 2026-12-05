@@ -1,6 +1,6 @@
 // Service worker: precache total -> la app funciona 100% sin conexion.
 
-const CACHE = 'gymgym-v7';
+const CACHE = 'gymgym-v8';
 
 const ASSETS = [
   './',
